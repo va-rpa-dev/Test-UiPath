@@ -1,0 +1,118 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="WriteExceptionLog" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="• Конфигурация процесса (секции Logs, ExceptionPath, ExceptionFormatMessage)" Name="in_dtConfig" Type="InArgument(scg:Dictionary(x:String, x:Object))">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property sap2010:Annotation.AnnotationText="• Папка файла лога исключений (BusinessExPath или SystemExPath)" Name="in_strFolderPath" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property sap2010:Annotation.AnnotationText="• Шаблон записи из конфигурации (messageBusiness или messageSystem)" Name="in_strFormat" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property sap2010:Annotation.AnnotationText="• Текст исключения" Name="in_strErrorMessage" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property sap2010:Annotation.AnnotationText="• Номер транзакции (0, если транзакции ещё нет)" Name="in_intTransactionNumber" Type="InArgument(x:Int32)" />
+    <x:Property sap2010:Annotation.AnnotationText="• Данные транзакции: MessageID, Reference, Subject (без тела письма)" Name="in_strTransactionData" Type="InArgument(x:String)" />
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap:VirtualizedContainerService.HintSize>654,420</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="• Формирует запись лога по шаблону из секции ExceptionFormatMessage&#xA;• Дописывает запись в файл Exceptions_yyyyMMdd.log (UTF-8)&#xA;• Секреты и тело письма в файл не пишутся" DisplayName="Запись лога исключения в файл" sap:VirtualizedContainerService.HintSize="600,420" sap2010:WorkflowViewState.IdRef="WriteExceptionLog_Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="• Путь к файлу лога исключений" Name="strLogPath" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="logPath = string.Empty;&#xA;string strLine = string.Format(&#xA;    strFormat ?? string.Empty,&#xA;    string.Empty,&#xA;    DateTime.Now.ToString(&quot;dd.MM.yyyy HH:mm:ss&quot;),&#xA;    strErrorMessage ?? string.Empty,&#xA;    intTransactionNumber.ToString(),&#xA;    strTransactionData ?? string.Empty);&#xA;try&#xA;{&#xA;    System.IO.Directory.CreateDirectory(strFolderPath);&#xA;    string strFile = System.IO.Path.Combine(strFolderPath, &quot;Exceptions_&quot; + DateTime.Now.ToString(&quot;yyyyMMdd&quot;) + &quot;.log&quot;);&#xA;    System.IO.File.AppendAllText(strFile, strLine, System.Text.Encoding.UTF8);&#xA;    logPath = strFile;&#xA;}&#xA;catch (System.Exception exCaught)&#xA;{&#xA;    logPath = &quot;ошибка записи файла лога: &quot; + exCaught.Message;&#xA;}&#xA;" DisplayName="Дописать запись в файл лога" sap:VirtualizedContainerService.HintSize="552,282" sap2010:WorkflowViewState.IdRef="WriteExceptionLog_InvokeCode_1" Language="CSharp">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="strFolderPath">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="WriteExceptionLog_CSharpValue_1">in_strFolderPath</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="strFormat">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="WriteExceptionLog_CSharpValue_2">in_strFormat</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="strErrorMessage">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="WriteExceptionLog_CSharpValue_3">in_strErrorMessage</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="intTransactionNumber">
+          <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="WriteExceptionLog_CSharpValue_4">in_intTransactionNumber</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="strTransactionData">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="WriteExceptionLog_CSharpValue_5">in_strTransactionData</CSharpValue>
+        </InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="logPath">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="WriteExceptionLog_CSharpReference_1">strLogPath</CSharpReference>
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:LogMessage DisplayName="Лог: путь к файлу лога исключений" sap:VirtualizedContainerService.HintSize="552,175" sap2010:WorkflowViewState.IdRef="WriteExceptionLog_LogMessage_1" Level="Trace">
+      <ui:LogMessage.Message>
+        <InArgument x:TypeArguments="x:Object">
+          <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="WriteExceptionLog_CSharpValue_6">in_dtConfig["LogMessage_ExceptionLogSaved"].ToString() + strLogPath</CSharpValue>
+        </InArgument>
+      </ui:LogMessage.Message>
+    </ui:LogMessage>
+  </Sequence>
+</Activity>
+

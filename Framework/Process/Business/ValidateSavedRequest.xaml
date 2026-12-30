@@ -1,0 +1,132 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ValidateSavedRequest" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_jsonRequest" Type="InArgument(njl:JObject)" />
+    <x:Property Name="in_strCustomerId" Type="InArgument(x:String)" />
+    <x:Property Name="in_dtConfig" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="out_jsonArrChanges" Type="OutArgument(njl:JArray)" />
+    <x:Property Name="out_intExpectedVersion" Type="OutArgument(x:Int32)" />
+    <x:Property Name="out_intRowId" Type="OutArgument(x:Int32)" />
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Web.Activities.Http</x:String>
+      <x:String>UiPath.Web.Activities.Http.Models</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ValidateSavedRequest" sap:VirtualizedContainerService.HintSize="1038,754" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strErrorCode" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="error = string.Empty;&#xA;changes = null;&#xA;expectedVersion = -1;&#xA;rowId = 0;&#xA;if (request == null || !int.TryParse(request[&quot;id&quot;]?.ToString(), out rowId) || rowId &lt;= 0) { error = &quot;ROW_ID&quot;; return; }&#xA;if ((string)(request[customerField] as JValue) != in_strCustomerId) { error = &quot;CUSTOMER_ID&quot;; return; }&#xA;decimal number;&#xA;if (!decimal.TryParse(request[versionField]?.ToString(), System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out number)&#xA;    || number &lt; 0 || number != decimal.Truncate(number)) { error = &quot;EXPECTED_VERSION&quot;; return; }&#xA;expectedVersion = (int)number;&#xA;try&#xA;{&#xA;    using (var reader = new JsonTextReader(new System.IO.StringReader((string)(request[changesField] as JValue) ?? string.Empty)) { DateParseHandling = DateParseHandling.None })&#xA;    {&#xA;        changes = JArray.Load(reader, new JsonLoadSettings { DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error });&#xA;        if (reader.Read()) { error = &quot;CHANGES_TRAILING&quot;; return; }&#xA;    }&#xA;}&#xA;catch (JsonException) { error = &quot;CHANGES_JSON&quot;; return; }&#xA;if (changes.Count &lt; 1 || changes.Count &gt; 4) { error = &quot;CHANGES_COUNT&quot;; return; }&#xA;var seen = new System.Collections.Generic.HashSet&lt;string&gt;(StringComparer.Ordinal);&#xA;foreach (var item in changes)&#xA;{&#xA;    var change = item as JObject;&#xA;    if (change == null || change.Properties().Count() != 4) { error = &quot;CHANGE_SHAPE&quot;; return; }&#xA;    var field = (string)(change[&quot;field&quot;] as JValue);&#xA;    if (!new[] { &quot;phone&quot;, &quot;contactPerson&quot;, &quot;contactEmail&quot;, &quot;deliveryAddress&quot; }.Contains(field) || !seen.Add(field)) { error = &quot;CHANGE_FIELD&quot;; return; }&#xA;    if (change[&quot;newValue&quot;]?.Type != JTokenType.String || string.IsNullOrWhiteSpace((string)change[&quot;newValue&quot;])&#xA;        || (change[&quot;oldValue&quot;]?.Type != JTokenType.String &amp;&amp; change[&quot;oldValue&quot;]?.Type != JTokenType.Null)) { error = &quot;CHANGE_VALUE&quot;; return; }&#xA;}" DisplayName="Проверка сохранённой заявки" sap:VirtualizedContainerService.HintSize="452,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1" Language="CSharp">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="njl:JObject" x:Key="request">
+          <CSharpValue x:TypeArguments="njl:JObject" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">in_jsonRequest</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strCustomerId">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">in_strCustomerId</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="customerField">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">in_dtConfig["FieldCustomerId"].ToString().Trim()</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="versionField">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">in_dtConfig["FieldExpectedVersion"].ToString().Trim()</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="changesField">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">in_dtConfig["FieldChangesJson"].ToString().Trim()</CSharpValue>
+        </InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="error">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">strErrorCode</CSharpReference>
+        </OutArgument>
+        <OutArgument x:TypeArguments="njl:JArray" x:Key="changes">
+          <CSharpReference x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">out_jsonArrChanges</CSharpReference>
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:Int32" x:Key="expectedVersion">
+          <CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">out_intExpectedVersion</CSharpReference>
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:Int32" x:Key="rowId">
+          <CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">out_intRowId</CSharpReference>
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <If DisplayName="Заявка некорректна" sap:VirtualizedContainerService.HintSize="452,328" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">!string.IsNullOrEmpty(strErrorCode)</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Тогда" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_1">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw DisplayName="Выбросить исключение" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1">
+            <InArgument x:TypeArguments="s:Exception">
+              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">new UiPath.Core.BusinessRuleException(in_dtConfig["ErrorSavedRequest"].ToString().Trim() + in_dtConfig["LogMessage_ErrorCodeSuffix"].ToString() + strErrorCode)</CSharpValue>
+            </InArgument>
+          </Throw>
+        </Sequence>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

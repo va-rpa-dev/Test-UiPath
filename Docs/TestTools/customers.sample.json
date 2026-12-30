@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "customerId": "C-100001",
+    "companyName": "ООО «Северный Ветер»",
+    "phone": "+7 913 555 01 22",
+    "contactPerson": "Кузнецов Артём Ильич",
+    "contactEmail": "a.kuznetsov@example.com",
+    "deliveryAddress": "630090, г. Новосибирск, ул. Пирогова, д. 4, офис 12",
+    "version": 3,
+    "authorizedSender": "user.bd2vo3kv@example.com"
+  },
+  {
+    "id": 2,
+    "customerId": "C-100002",
+    "companyName": "ООО «Ладога-Транс»",
+    "phone": "+7 921 444 77 33",
+    "contactPerson": "Мельникова Дарья Павловна",
+    "contactEmail": "d.melnikova@example.com",
+    "deliveryAddress": "190000, г. Санкт-Петербург, наб. реки Мойки, д. 58, офис 7",
+    "version": 1,
+    "authorizedSender": "user.yb1pr4jw@example.com"
+  }
+]

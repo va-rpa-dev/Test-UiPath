@@ -1,0 +1,194 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ValidateAIResponse" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dtConfig" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_jsonCustomer" Type="InArgument(njl:JObject)" />
+    <x:Property Name="out_strDecision" Type="OutArgument(x:String)" />
+    <x:Property Name="in_strResponseText" Type="InArgument(x:String)" />
+    <x:Property Name="in_strCustomerId" Type="InArgument(x:String)" />
+    <x:Property Name="in_strSubject" Type="InArgument(x:String)" />
+    <x:Property Name="in_strBodyText" Type="InArgument(x:String)" />
+    <x:Property Name="out_jsonAgentResult" Type="OutArgument(njl:JObject)" />
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Web.Activities.Http</x:String>
+      <x:String>UiPath.Web.Activities.Http.Models</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ValidateAIResponse" sap:VirtualizedContainerService.HintSize="1038,1844" sap2010:WorkflowViewState.IdRef="Sequence_3">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="njl:JObject" Name="jsonParsed" />
+      <Variable x:TypeArguments="x:String" Name="strDecision" />
+      <Variable x:TypeArguments="x:String" Name="strErrorCode" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="result = null;&#xA;decision = string.Empty;&#xA;error = string.Empty;&#xA;if (string.IsNullOrWhiteSpace(text)) { error = &quot;EMPTY&quot;; return; }&#xA;try&#xA;{&#xA;    using (var reader = new JsonTextReader(new System.IO.StringReader(text)))&#xA;    {&#xA;        reader.DateParseHandling = DateParseHandling.None;&#xA;        reader.MaxDepth = 64;&#xA;        result = JObject.Load(reader, new JsonLoadSettings { DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error });&#xA;        if (reader.Read()) { error = &quot;TRAILING_CONTENT&quot;; return; }&#xA;    }&#xA;}&#xA;catch (JsonException) { error = &quot;NOT_JSON&quot;; }" DisplayName="ParseJson" sap:VirtualizedContainerService.HintSize="452,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1" Language="CSharp">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="text">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">in_strResponseText</CSharpValue>
+        </InArgument>
+        <OutArgument x:TypeArguments="njl:JObject" x:Key="result">
+          <CSharpReference x:TypeArguments="njl:JObject" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">jsonParsed</CSharpReference>
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="decision">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">strDecision</CSharpReference>
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="error">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">strErrorCode</CSharpReference>
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <If DisplayName="Проверка не пройдена" sap:VirtualizedContainerService.HintSize="452,337" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">!string.IsNullOrEmpty(strErrorCode)</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Тогда" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_1">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw DisplayName="Выбросить исключение" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1">
+            <InArgument x:TypeArguments="s:Exception">
+              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">new UiPath.Core.BusinessRuleException(in_dtConfig["ErrorAiValidation"].ToString().Trim() + in_dtConfig["LogMessage_ErrorCodeSuffix"].ToString() + strErrorCode)</CSharpValue>
+            </InArgument>
+          </Throw>
+        </Sequence>
+      </If.Then>
+    </If>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="error = string.Empty;&#xA;decision = string.Empty;&#xA;var data = result;&#xA;Func&lt;JObject, string[], bool&gt; exactKeys = (node, keys) =&gt; node.Properties().Count() == keys.Length &amp;&amp; keys.All(key =&gt; node.Property(key, StringComparison.Ordinal) != null);&#xA;Func&lt;JToken, bool&gt; filled = token =&gt; token != null &amp;&amp; token.Type == JTokenType.String &amp;&amp; !string.IsNullOrWhiteSpace((string)token);&#xA;Func&lt;string, string&gt; phone = value =&gt; value == null ? null : System.Text.RegularExpressions.Regex.Replace(value, @&quot;[\s()\-]&quot;, string.Empty);&#xA;&#xA;if (customer == null || string.IsNullOrWhiteSpace(in_strCustomerId) || (string)customer[&quot;customerId&quot;] != in_strCustomerId) { error = &quot;CUSTOMER_MISMATCH&quot;; return; }&#xA;if (!exactKeys(data, new[] { &quot;decision&quot;, &quot;customerId&quot;, &quot;changes&quot;, &quot;reason&quot; })) { error = &quot;ROOT_FIELDS&quot;; return; }&#xA;if (!filled(data[&quot;decision&quot;]) || !filled(data[&quot;reason&quot;]) || data[&quot;customerId&quot;].Type != JTokenType.String) { error = &quot;ROOT_TYPES&quot;; return; }&#xA;decision = (string)data[&quot;decision&quot;];&#xA;if (!new[] { &quot;UPDATE&quot;, &quot;NO_CHANGE&quot;, &quot;MANUAL_REVIEW&quot;, &quot;REJECT&quot; }.Contains(decision)) { error = &quot;DECISION&quot;; return; }&#xA;var id = (string)data[&quot;customerId&quot;];&#xA;if (id != in_strCustomerId &amp;&amp; !(decision == &quot;MANUAL_REVIEW&quot; &amp;&amp; id.Length == 0)) { error = &quot;CUSTOMER_ID&quot;; return; }&#xA;var changes = data[&quot;changes&quot;] as JArray;&#xA;if (changes == null || changes.Count &gt; 4 || (decision == &quot;UPDATE&quot;) != (changes.Count &gt; 0)) { error = &quot;CHANGES_COUNT&quot;; return; }&#xA;&#xA;var seen = new System.Collections.Generic.HashSet&lt;string&gt;(StringComparer.Ordinal);&#xA;foreach (var item in changes)&#xA;{&#xA;    var change = item as JObject;&#xA;    if (change == null || !exactKeys(change, new[] { &quot;field&quot;, &quot;oldValue&quot;, &quot;newValue&quot;, &quot;evidence&quot; })) { error = &quot;CHANGE_SHAPE&quot;; return; }&#xA;    if (!filled(change[&quot;field&quot;]) || !filled(change[&quot;newValue&quot;]) || !filled(change[&quot;evidence&quot;])) { error = &quot;CHANGE_TYPES&quot;; return; }&#xA;    var field = (string)change[&quot;field&quot;];&#xA;    var newValue = (string)change[&quot;newValue&quot;];&#xA;    var evidence = (string)change[&quot;evidence&quot;];&#xA;    if (!new[] { &quot;phone&quot;, &quot;contactPerson&quot;, &quot;contactEmail&quot;, &quot;deliveryAddress&quot; }.Contains(field) || !seen.Add(field)) { error = &quot;CHANGE_FIELD&quot;; return; }&#xA;    if (newValue != newValue.Trim()&#xA;        || (field == &quot;phone&quot; &amp;&amp; !System.Text.RegularExpressions.Regex.IsMatch(newValue, @&quot;\A\+[0-9]{8,15}\z&quot;))&#xA;        || (field == &quot;contactEmail&quot; &amp;&amp; !System.Text.RegularExpressions.Regex.IsMatch(newValue, @&quot;\A[^@\s]+@[^@\s]+\.[^@\s]+\z&quot;))&#xA;        || (field == &quot;contactPerson&quot; &amp;&amp; newValue.Length &gt; 100)&#xA;        || (field == &quot;deliveryAddress&quot; &amp;&amp; newValue.Length &gt; 300)) { error = &quot;NEW_VALUE_FORMAT&quot;; return; }&#xA;&#xA;    var current = customer[customerFields[field]];&#xA;    var oldValue = change[&quot;oldValue&quot;];&#xA;    if (current == null || (current.Type != JTokenType.String &amp;&amp; current.Type != JTokenType.Null) || !JToken.DeepEquals(current, oldValue)) { error = &quot;OLD_VALUE&quot;; return; }&#xA;    var currentText = current.Type == JTokenType.Null ? null : (string)current;&#xA;&#xA;    if (!(subject ?? string.Empty).Contains(evidence, StringComparison.Ordinal) &amp;&amp; !(body ?? string.Empty).Contains(evidence, StringComparison.Ordinal)) { error = &quot;EVIDENCE_NOT_QUOTED&quot;; return; }&#xA;&#xA;    bool supported = field == &quot;phone&quot;&#xA;        ? System.Text.RegularExpressions.Regex.Matches(evidence, @&quot;(?&lt;![\p{L}\p{Nd}+])\+[0-9 ()\-]*[0-9](?![\p{L}\p{Nd}+])&quot;).Cast&lt;System.Text.RegularExpressions.Match&gt;().Any(match =&gt; phone(match.Value) == newValue)&#xA;        : System.Text.RegularExpressions.Regex.IsMatch(evidence, @&quot;(?&lt;![\p{L}\p{Nd}+])&quot; + System.Text.RegularExpressions.Regex.Escape(newValue) + @&quot;(?![\p{L}\p{Nd}+])&quot;);&#xA;    if (!supported) { error = &quot;VALUE_NOT_IN_EVIDENCE&quot;; return; }&#xA;&#xA;    bool same = field == &quot;phone&quot; ? phone(currentText) == newValue : currentText?.Trim() == newValue;&#xA;    if (same) { error = &quot;NO_REAL_CHANGE&quot;; return; }&#xA;}" DisplayName="Проверка структуры и бизнес-правил" sap:VirtualizedContainerService.HintSize="452,403" sap2010:WorkflowViewState.IdRef="InvokeCode_2" Language="CSharp">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="njl:JObject" x:Key="result">
+          <CSharpValue x:TypeArguments="njl:JObject" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">jsonParsed</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="njl:JObject" x:Key="customer">
+          <CSharpValue x:TypeArguments="njl:JObject" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">in_jsonCustomer</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strCustomerId">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">in_strCustomerId</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="subject">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">in_strSubject</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="body">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">in_strBodyText</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="customerFields">
+          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">new System.Collections.Generic.Dictionary&lt;string, string&gt; { { "phone", in_dtConfig["FieldPhone"].ToString() }, { "contactPerson", in_dtConfig["FieldContactPerson"].ToString() }, { "contactEmail", in_dtConfig["FieldContactEmail"].ToString() }, { "deliveryAddress", in_dtConfig["FieldDeliveryAddress"].ToString() } }</CSharpValue>
+        </InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="decision">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">strDecision</CSharpReference>
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="error">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">strErrorCode</CSharpReference>
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <If DisplayName="Проверка не пройдена" sap:VirtualizedContainerService.HintSize="452,337" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">!string.IsNullOrEmpty(strErrorCode)</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Тогда" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw DisplayName="Выбросить исключение" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_2">
+            <InArgument x:TypeArguments="s:Exception">
+              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">new UiPath.Core.BusinessRuleException(in_dtConfig["ErrorAiValidation"].ToString().Trim() + in_dtConfig["LogMessage_ErrorCodeSuffix"].ToString() + strErrorCode)</CSharpValue>
+            </InArgument>
+          </Throw>
+        </Sequence>
+      </If.Then>
+    </If>
+    <Assign DisplayName="Присвоить решение" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_6">out_strDecision</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12">strDecision</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Присвоить результат ИИ" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="njl:JObject">
+          <CSharpReference x:TypeArguments="njl:JObject" sap2010:WorkflowViewState.IdRef="CSharpReference`1_7">out_jsonAgentResult</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="njl:JObject">
+          <CSharpValue x:TypeArguments="njl:JObject" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">jsonParsed</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+  </Sequence>
+</Activity>

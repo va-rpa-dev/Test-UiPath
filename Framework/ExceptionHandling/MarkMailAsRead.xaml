@@ -1,0 +1,217 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="MarkMailAsRead" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sn="clr-namespace:System.Net;assembly=System.Net.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uwah="clr-namespace:UiPath.Web.Activities.Http;assembly=UiPath.Web.Activities" xmlns:uwahm="clr-namespace:UiPath.Web.Activities.Http.Models;assembly=UiPath.Web.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_drTransactionItem" Type="InArgument(sd:DataRow)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_dtResources" Type="InArgument(scg:Dictionary(x:String, x:Object))">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_dtConfig" Type="InArgument(scg:Dictionary(x:String, x:Object))">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_dtCredentials" Type="InArgument(scg:Dictionary(x:String, x:Object))">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.Web.Activities.Http.Models</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Web.Activities.Http</x:String>
+      <x:String>UiPath.Sdk.Activities</x:String>
+      <x:String>UiPath.Sdk.Activities.DependencyInjection.Contracts</x:String>
+      <x:String>UiPath.Sdk.Activities.DependencyInjection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>MailKit</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.HttpListener</AssemblyReference>
+      <AssemblyReference>System.Net.WebProxy</AssemblyReference>
+      <AssemblyReference>System.Net.NameResolution</AssemblyReference>
+      <AssemblyReference>System.Net.WebHeaderCollection</AssemblyReference>
+      <AssemblyReference>System.Net.WebClient</AssemblyReference>
+      <AssemblyReference>System.Net.Requests</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>MailKit</AssemblyReference>
+      <AssemblyReference>System.Net.Http</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Net.Sockets</AssemblyReference>
+      <AssemblyReference>MimeKit.Core</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="MarkMailAsRead" sap:VirtualizedContainerService.HintSize="620,520" sap2010:WorkflowViewState.IdRef="Sequence_MarkMailAsRead">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="njl:JArray" Name="jArrInfo" />
+      <Variable x:TypeArguments="njl:JArray" Name="jArrWarn" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="out_jArrInfo = new JArray();&#xA;out_jArrWarn = new JArray();&#xA;var atSource = cfg[&quot;LogMessage_AtSource&quot;].ToString();&#xA;var reference = string.Empty;&#xA;var maxAttempts = 3;&#xA;try&#xA;{&#xA;    if (mail == null) return;&#xA;    var uidText = mail[&quot;MessageID&quot;] == null ? string.Empty : mail[&quot;MessageID&quot;].ToString().Trim();&#xA;    var folderName = mail[&quot;Mailbox&quot;] == null ? string.Empty : mail[&quot;Mailbox&quot;].ToString().Trim();&#xA;    reference = mail[&quot;Reference&quot;] == null ? string.Empty : mail[&quot;Reference&quot;].ToString().Trim();&#xA;    var referenceSuffix = cfg[&quot;LogMessage_ReferenceSuffix&quot;].ToString();&#xA;    uint uidValue;&#xA;    if (string.IsNullOrWhiteSpace(folderName) || !uint.TryParse(uidText, out uidValue))&#xA;    {&#xA;        out_jArrWarn.Add(cfg[&quot;LogMessage_MailMarkFailed&quot;].ToString() + reference);&#xA;        return;&#xA;    }&#xA;&#xA;    var folderInbox = cfg[&quot;FolderInbox&quot;].ToString().Trim();&#xA;    var target = folderInbox;&#xA;&#xA;    // Целевая папка определяется по статусу заявки. Сбой запроса к Baserow не должен&#xA;    // мешать отметке письма: иначе оно останется непрочитанным и вернётся в следующем запуске.&#xA;    if (!string.IsNullOrWhiteSpace(reference))&#xA;    {&#xA;        var http = new System.Net.Http.HttpClient();&#xA;        try&#xA;        {&#xA;            var baserowBase = cfg[&quot;BaserowBaseUrl&quot;].ToString().TrimEnd('/');&#xA;            var tableId = cfg[&quot;RequestsTableId&quot;].ToString().Trim();&#xA;            var fieldStatus = cfg[&quot;FieldStatus&quot;].ToString().Trim();&#xA;            var statusPending = cfg[&quot;StatusPendingApproval&quot;].ToString().Trim();&#xA;            var statusApproved = cfg[&quot;StatusApproved&quot;].ToString().Trim();&#xA;            var statusApplied = cfg[&quot;StatusApplied&quot;].ToString().Trim();&#xA;            var statusConflict = cfg[&quot;StatusConflict&quot;].ToString().Trim();&#xA;            var folderPending = cfg[&quot;FolderPendingApproval&quot;].ToString().Trim();&#xA;            var folderApproved = cfg[&quot;FolderApproved&quot;].ToString().Trim();&#xA;            var folderApplied = cfg[&quot;FolderApplied&quot;].ToString().Trim();&#xA;            var folderConflict = cfg[&quot;FolderConflict&quot;].ToString().Trim();&#xA;            var httpSuffix = cfg[&quot;LogMessage_HttpSuffix&quot;].ToString();&#xA;            http.Timeout = System.TimeSpan.FromSeconds(Int32.Parse(cfg[&quot;HttpTimeoutSeconds&quot;].ToString().Trim()));&#xA;            http.DefaultRequestHeaders.TryAddWithoutValidation(&quot;Authorization&quot;, &quot;Token &quot; + res[&quot;BaserowApiAsset&quot;].ToString());&#xA;            http.DefaultRequestHeaders.TryAddWithoutValidation(&quot;Accept&quot;, &quot;application/json&quot;);&#xA;            var url = baserowBase + &quot;/api/database/rows/table/&quot; + tableId + &quot;/?user_field_names=true&amp;filter__field_&quot; + cfg[&quot;TransactionReferenceFieldId&quot;].ToString().Trim() + &quot;__equal=&quot; + System.Uri.EscapeDataString(reference);&#xA;            var response = http.GetAsync(url).GetAwaiter().GetResult();&#xA;            var text = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();&#xA;            if (!response.IsSuccessStatusCode)&#xA;            {&#xA;                out_jArrWarn.Add(cfg[&quot;LogMessage_MailMarkFailed&quot;].ToString() + reference + httpSuffix + (int)response.StatusCode);&#xA;            }&#xA;            else&#xA;            {&#xA;                var page = JObject.Parse(text);&#xA;                var results = page[&quot;results&quot;] as JArray;&#xA;                if (results != null &amp;&amp; results.Count &gt; 0)&#xA;                {&#xA;                    var row = results[0] as JObject;&#xA;                    var statusToken = row == null ? null : row[fieldStatus];&#xA;                    if (statusToken is JObject) statusToken = statusToken[&quot;value&quot;];&#xA;                    var status = statusToken == null || statusToken.Type == JTokenType.Null ? string.Empty : statusToken.ToString().Trim();&#xA;                    if (status == statusApproved) target = folderApproved;&#xA;                    else if (status == statusPending) target = folderPending;&#xA;                    else if (status == statusApplied) target = folderApplied;&#xA;                    else if (status == statusConflict) target = folderConflict;&#xA;                }&#xA;            }&#xA;        }&#xA;        catch (System.Exception ex)&#xA;        {&#xA;            out_jArrWarn.Add(cfg[&quot;LogMessage_MailMarkFailed&quot;].ToString() + reference + atSource + ex.Message);&#xA;        }&#xA;        finally&#xA;        {&#xA;            http.Dispose();&#xA;        }&#xA;    }&#xA;&#xA;    var host = res[&quot;ImapHostAsset&quot;].ToString().Trim();&#xA;    var port = Int32.Parse(res[&quot;ImapPortAsset&quot;].ToString().Trim());&#xA;    var security = (MailKit.Security.SecureSocketOptions)System.Enum.Parse(typeof(MailKit.Security.SecureSocketOptions), res[&quot;ImapSecurityAsset&quot;].ToString().Trim(), true);&#xA;    var imapCredential = creds[&quot;IMAPCredential&quot;] as System.Net.NetworkCredential;&#xA;    var imapUser = imapCredential == null ? string.Empty : (imapCredential.UserName ?? string.Empty).Trim();&#xA;    var imapPassword = imapCredential == null ? string.Empty : (imapCredential.Password ?? string.Empty);&#xA;&#xA;    // Почтовый сервер может отклонить соединение — повторяем попытку с новым подключением.&#xA;    System.Exception lastError = null;&#xA;    for (var attempt = 1; attempt &lt;= maxAttempts; attempt++)&#xA;    {&#xA;        var client = new MailKit.Net.Imap.ImapClient();&#xA;        try&#xA;        {&#xA;            client.Connect(host, port, security);&#xA;            client.Authenticate(imapUser, imapPassword);&#xA;            var root = client.GetFolder(client.PersonalNamespaces[0]);&#xA;            var source = folderName.Equals(folderInbox, System.StringComparison.OrdinalIgnoreCase) ? client.Inbox : root.GetSubfolder(folderName);&#xA;            source.Open(MailKit.FolderAccess.ReadWrite);&#xA;            var uid = new MailKit.UniqueId(uidValue);&#xA;            source.Store(new[] { uid }, new MailKit.StoreFlagsRequest(MailKit.StoreAction.Add, MailKit.MessageFlags.Seen) { Silent = true });&#xA;            if (!string.Equals(target, folderName, System.StringComparison.OrdinalIgnoreCase))&#xA;            {&#xA;                var destination = root.GetSubfolder(target);&#xA;                source.MoveTo(uid, destination);&#xA;                out_jArrInfo.Add(cfg[&quot;LogMessage_MailMoved&quot;].ToString() + target + referenceSuffix + reference);&#xA;            }&#xA;            else&#xA;            {&#xA;                out_jArrInfo.Add(cfg[&quot;LogMessage_MailMarked&quot;].ToString() + uidText);&#xA;            }&#xA;            source.Close();&#xA;            lastError = null;&#xA;            break;&#xA;        }&#xA;        catch (System.Exception ex)&#xA;        {&#xA;            lastError = ex;&#xA;            if (attempt &lt; maxAttempts) System.Threading.Thread.Sleep(2000);&#xA;        }&#xA;        finally&#xA;        {&#xA;            if (client.IsConnected) client.Disconnect(true);&#xA;        }&#xA;    }&#xA;    if (lastError != null)&#xA;    {&#xA;        out_jArrWarn.Add(cfg[&quot;LogMessage_MailMarkFailed&quot;].ToString() + reference + atSource + lastError.Message);&#xA;    }&#xA;}&#xA;catch (System.Exception ex)&#xA;{&#xA;    out_jArrWarn.Add(cfg[&quot;LogMessage_MailMarkFailed&quot;].ToString() + reference + atSource + ex.Message);&#xA;}" DisplayName="Переместить письмо в папку статуса" sap:VirtualizedContainerService.HintSize="588,403" sap2010:WorkflowViewState.IdRef="InvokeCode_MarkMailAsRead" Language="CSharp">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="cfg">
+          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue_MarkMailAsReadCfg">in_dtConfig</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="res">
+          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue_MarkMailAsReadRes">in_dtResources</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="creds">
+          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue_MarkMailAsReadCreds">in_dtCredentials</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="sd:DataRow" x:Key="mail">
+          <CSharpValue x:TypeArguments="sd:DataRow" sap2010:WorkflowViewState.IdRef="CSharpValue_MarkMailAsReadRow">in_drTransactionItem</CSharpValue>
+        </InArgument>
+        <OutArgument x:TypeArguments="njl:JArray" x:Key="out_jArrInfo">
+          <CSharpReference x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference_MarkMailAsReadInfo">jArrInfo</CSharpReference>
+        </OutArgument>
+        <OutArgument x:TypeArguments="njl:JArray" x:Key="out_jArrWarn">
+          <CSharpReference x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference_MarkMailAsReadWarn">jArrWarn</CSharpReference>
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="Цикл по сообщениям журнала" sap:VirtualizedContainerService.HintSize="588,300" sap2010:WorkflowViewState.IdRef="ForEach`1_MarkMailAsReadInfo">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="njl:JToken">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="njl:JToken" Name="currentLog" />
+          </ActivityAction.Argument>
+          <ui:LogMessage DisplayName="Запись в лог" sap2010:WorkflowViewState.IdRef="LogMessage_MarkMailAsReadInfo" Level="Info">
+            <ui:LogMessage.Message>
+              <InArgument x:TypeArguments="x:Object">
+                <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue_MarkMailAsReadInfoLog">currentLog.ToString()</CSharpValue>
+              </InArgument>
+            </ui:LogMessage.Message>
+          </ui:LogMessage>
+        </ActivityAction>
+      </ui:ForEach.Body>
+      <ui:ForEach.Values>
+        <InArgument x:TypeArguments="sc:IEnumerable">
+          <CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue_MarkMailAsReadInfoValues">jArrInfo</CSharpValue>
+        </InArgument>
+      </ui:ForEach.Values>
+    </ui:ForEach>
+    <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="Цикл по предупреждениям" sap:VirtualizedContainerService.HintSize="588,300" sap2010:WorkflowViewState.IdRef="ForEach`1_MarkMailAsReadWarn">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="njl:JToken">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="njl:JToken" Name="currentLog" />
+          </ActivityAction.Argument>
+          <ui:LogMessage DisplayName="Запись в лог" sap2010:WorkflowViewState.IdRef="LogMessage_MarkMailAsReadWarn" Level="Warn">
+            <ui:LogMessage.Message>
+              <InArgument x:TypeArguments="x:Object">
+                <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue_MarkMailAsReadWarnLog">currentLog.ToString()</CSharpValue>
+              </InArgument>
+            </ui:LogMessage.Message>
+          </ui:LogMessage>
+        </ActivityAction>
+      </ui:ForEach.Body>
+      <ui:ForEach.Values>
+        <InArgument x:TypeArguments="sc:IEnumerable">
+          <CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue_MarkMailAsReadWarnValues">jArrWarn</CSharpValue>
+        </InArgument>
+      </ui:ForEach.Values>
+    </ui:ForEach>
+  </Sequence>
+
+</Activity>

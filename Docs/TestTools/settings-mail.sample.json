@@ -1,0 +1,8 @@
+{
+  "SmtpHost": "smtp.example.com",
+  "SmtpPort": 587,
+  "SmtpUser": "robot@example.com",
+  "SmtpPassword": "<пароль приложения>",
+  "Recipient": "",
+  "FromName": "Отдел логистики"
+}

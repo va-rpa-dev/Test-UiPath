@@ -1,0 +1,39 @@
+# ============================================================================
+# TestUiPath — что НЕ коммитим
+# В репозитории: project.json, project.uiproj, entry-points.json, Main.xaml,
+# Framework/, Data/, Docs/, n8n/, .settings/, .project/, .objects/
+# ============================================================================
+
+# --- Генерируется Studio / локальные кэши -------------------------------
+.local/
+.tmh/
+.templates/
+
+# --- Артефакты выполнения робота ---------------------------------------
+Exceptions/
+*.log
+
+# --- Сборка пакета ------------------------------------------------------
+*.nupkg
+UiPathPackages/
+PublishOutput/
+
+# --- Резервные копии Studio / ручные бэкапы -----------------------------
+*.xaml.bak
+*.backup
+*.orig
+*.tmp
+
+# --- IDE / ОС -----------------------------------------------------------
+.vs/
+.idea/
+*.user
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# --- Локальные секреты и настройки окружения ---------------------------
+secrets.local.json
+Docs/TestTools/settings-mail.json
+Docs/TestTools/settings-baserow.json
+.env

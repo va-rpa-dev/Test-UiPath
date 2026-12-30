@@ -1,0 +1,6 @@
+{
+  "Name": "TestUiPath",
+  "ProjectType": "Process",
+  "Description": "Стек: UiPath RPA (REFramework, C#), IMAP/SMTP (MailKit), Baserow REST API, n8n, локальная ИИ-модель Bionic",
+  "MainFile": "Main.xaml"
+}

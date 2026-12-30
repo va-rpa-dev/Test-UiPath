@@ -1,0 +1,156 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AgentResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision",
+    "customerId",
+    "changes",
+    "reason"
+  ],
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": [
+        "UPDATE",
+        "NO_CHANGE",
+        "MANUAL_REVIEW",
+        "REJECT"
+      ]
+    },
+    "customerId": {
+      "type": "string",
+      "pattern": "^(C-[0-9]{5,10})?$"
+    },
+    "changes": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "oldValue",
+          "newValue",
+          "evidence"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "phone",
+              "contactPerson",
+              "contactEmail",
+              "deliveryAddress"
+            ]
+          },
+          "oldValue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "newValue": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "field": {
+                "const": "phone"
+              },
+              "newValue": {
+                "pattern": "^\\+[0-9]{8,15}$"
+              }
+            }
+          },
+          {
+            "properties": {
+              "field": {
+                "const": "contactPerson"
+              },
+              "newValue": {
+                "maxLength": 100
+              }
+            }
+          },
+          {
+            "properties": {
+              "field": {
+                "const": "contactEmail"
+              },
+              "newValue": {
+                "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+              }
+            }
+          },
+          {
+            "properties": {
+              "field": {
+                "const": "deliveryAddress"
+              },
+              "newValue": {
+                "maxLength": 300
+              }
+            }
+          }
+        ]
+      }
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "decision": {
+          "const": "UPDATE"
+        },
+        "customerId": {
+          "pattern": "^C-[0-9]{5,10}$"
+        },
+        "changes": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "decision": {
+          "enum": [
+            "NO_CHANGE",
+            "REJECT"
+          ]
+        },
+        "customerId": {
+          "pattern": "^C-[0-9]{5,10}$"
+        },
+        "changes": {
+          "maxItems": 0
+        }
+      }
+    },
+    {
+      "properties": {
+        "decision": {
+          "const": "MANUAL_REVIEW"
+        },
+        "changes": {
+          "maxItems": 0
+        }
+      }
+    }
+  ]
+}

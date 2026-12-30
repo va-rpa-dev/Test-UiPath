@@ -1,0 +1,16 @@
+# Нормализация переводов строк: репозиторий — LF, рабочие файлы Windows — CRLF.
+* text=auto
+
+# Документация и конфигурация Docker — LF (так их читает GitHub)
+*.md text eol=lf
+*.yml text eol=lf
+
+# Файлы UiPath Studio и PowerShell — CRLF (Windows-only проект)
+*.xaml text eol=crlf
+*.ps1 text eol=crlf
+*.json text eol=crlf
+*.uiproj text eol=crlf
+
+# Бинарные файлы
+*.png binary
+*.nupkg binary

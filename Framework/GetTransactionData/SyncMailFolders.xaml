@@ -1,0 +1,208 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="SyncMailFolders" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dtResources" Type="InArgument(scg:Dictionary(x:String, x:Object))">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_dtConfig" Type="InArgument(scg:Dictionary(x:String, x:Object))">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_dtCredentials" Type="InArgument(scg:Dictionary(x:String, x:Object))">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.Web.Activities.Http.Models</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Web.Activities.Http</x:String>
+      <x:String>UiPath.Sdk.Activities</x:String>
+      <x:String>UiPath.Sdk.Activities.DependencyInjection.Contracts</x:String>
+      <x:String>UiPath.Sdk.Activities.DependencyInjection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>MailKit</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.HttpListener</AssemblyReference>
+      <AssemblyReference>System.Net.WebProxy</AssemblyReference>
+      <AssemblyReference>System.Net.NameResolution</AssemblyReference>
+      <AssemblyReference>System.Net.WebHeaderCollection</AssemblyReference>
+      <AssemblyReference>System.Net.WebClient</AssemblyReference>
+      <AssemblyReference>System.Net.Requests</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>MailKit</AssemblyReference>
+      <AssemblyReference>System.Net.Http</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Net.Sockets</AssemblyReference>
+      <AssemblyReference>MimeKit.Core</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="SyncMailFolders" sap:VirtualizedContainerService.HintSize="1038,1069" sap2010:WorkflowViewState.IdRef="Sequence_SyncMailFolders">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="njl:JArray" Name="jArrInfo" />
+      <Variable x:TypeArguments="njl:JArray" Name="jArrWarn" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="// ============================================================&#xA;// Инициализация коллекций для логов и счётчиков&#xA;// ============================================================&#xA;info = new JArray();   // информационные сообщения&#xA;warn = new JArray();   // предупреждения&#xA;int approvedCount = 0; // количество заявок в статусе &quot;Approved&quot;&#xA;&#xA;// ============================================================&#xA;// Чтение настроек из конфигурации (cfg)&#xA;// ============================================================&#xA;var baserowBase    = cfg[&quot;BaserowBaseUrl&quot;].ToString().TrimEnd('/');&#xA;var tableId        = cfg[&quot;RequestsTableId&quot;].ToString().Trim();&#xA;var fieldStatus    = cfg[&quot;FieldStatus&quot;].ToString().Trim();&#xA;var fieldReference = cfg[&quot;FieldTransactionReference&quot;].ToString().Trim();&#xA;var fieldError     = cfg[&quot;FieldErrorMessage&quot;].ToString().Trim();&#xA;&#xA;// Статусы заявок&#xA;var statusPending  = cfg[&quot;StatusPendingApproval&quot;].ToString().Trim();&#xA;var statusApproved = cfg[&quot;StatusApproved&quot;].ToString().Trim();&#xA;var statusApplied  = cfg[&quot;StatusApplied&quot;].ToString().Trim();&#xA;var statusConflict = cfg[&quot;StatusConflict&quot;].ToString().Trim();&#xA;&#xA;// Папки IMAP&#xA;var folderInbox    = cfg[&quot;FolderInbox&quot;].ToString().Trim();&#xA;var folderPending  = cfg[&quot;FolderPendingApproval&quot;].ToString().Trim();&#xA;var folderApproved = cfg[&quot;FolderApproved&quot;].ToString().Trim();&#xA;var folderApplied  = cfg[&quot;FolderApplied&quot;].ToString().Trim();&#xA;var folderConflict = cfg[&quot;FolderConflict&quot;].ToString().Trim();&#xA;&#xA;// Шаблоны сообщений логов&#xA;var httpSuffix       = cfg[&quot;LogMessage_HttpSuffix&quot;].ToString();&#xA;var referenceSuffix  = cfg[&quot;LogMessage_ReferenceSuffix&quot;].ToString();&#xA;var atSource         = cfg[&quot;LogMessage_AtSource&quot;].ToString();&#xA;var mailMoveFailed   = cfg[&quot;LogMessage_MailMoveFailed&quot;].ToString();&#xA;var errorBaserow     = cfg[&quot;ErrorBaserowRequest&quot;].ToString().Trim();&#xA;var errorMail        = cfg[&quot;ErrorMailRequest&quot;].ToString().Trim();&#xA;&#xA;var rows   = new List&lt;JObject&gt;();&#xA;var client = new MailKit.Net.Imap.ImapClient();&#xA;var http   = new System.Net.Http.HttpClient();&#xA;&#xA;http.Timeout = System.TimeSpan.FromSeconds(&#xA;    Int32.Parse(cfg[&quot;HttpTimeoutSeconds&quot;].ToString().Trim()));&#xA;&#xA;http.DefaultRequestHeaders.TryAddWithoutValidation(&#xA;    &quot;Authorization&quot;, &quot;Token &quot; + res[&quot;BaserowApiAsset&quot;].ToString());&#xA;http.DefaultRequestHeaders.TryAddWithoutValidation(&quot;Accept&quot;, &quot;application/json&quot;);&#xA;&#xA;try&#xA;{&#xA;    // ============================================================&#xA;    // 1. Загрузка всех строк из таблицы Baserow (с пагинацией)&#xA;    // ============================================================&#xA;    var url = baserowBase + &quot;/api/database/rows/table/&quot; + tableId&#xA;              + &quot;/?user_field_names=true&quot;;&#xA;&#xA;    while (!string.IsNullOrWhiteSpace(url))&#xA;    {&#xA;        var response = http.GetAsync(url).GetAwaiter().GetResult();&#xA;        var text     = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();&#xA;&#xA;        if (!response.IsSuccessStatusCode)&#xA;            throw new System.Exception(errorBaserow + httpSuffix + (int)response.StatusCode);&#xA;&#xA;        var page    = JObject.Parse(text);&#xA;        var results = page[&quot;results&quot;] as JArray;&#xA;&#xA;        if (results != null)&#xA;        {&#xA;            foreach (var token in results)&#xA;            {&#xA;                var row = token as JObject;&#xA;                if (row != null) rows.Add(row);&#xA;            }&#xA;        }&#xA;&#xA;        // Переход к следующей странице (если есть)&#xA;        var next = page[&quot;next&quot;];&#xA;        url = next == null || next.Type == JTokenType.Null ? null : next.ToString();&#xA;    }&#xA;&#xA;    // ============================================================&#xA;    // 2. Формирование списка ожидаемых перемещений писем&#xA;    //    на основе строк Baserow со ссылками вида &quot;imap|&lt;messageId&gt;&quot;&#xA;    // ============================================================&#xA;    var expected = new List&lt;JObject&gt;();&#xA;&#xA;    foreach (var row in rows)&#xA;    {&#xA;        // Извлекаем reference&#xA;        var referenceToken = row[fieldReference];&#xA;        var reference = referenceToken == null || referenceToken.Type == JTokenType.Null&#xA;            ? string.Empty&#xA;            : referenceToken.ToString().Trim();&#xA;&#xA;        // Нас интересуют только ссылки с префиксом &quot;imap|&quot; и непустым messageId&#xA;        if (!reference.StartsWith(&quot;imap|&quot;, System.StringComparison.Ordinal)&#xA;            || reference.Length &lt;= 5)&#xA;            continue;&#xA;&#xA;        // Извлекаем статус (может быть объектом { value: ... })&#xA;        var statusToken = row[fieldStatus];&#xA;        if (statusToken is JObject) statusToken = statusToken[&quot;value&quot;];&#xA;&#xA;        var status = statusToken == null || statusToken.Type == JTokenType.Null&#xA;            ? string.Empty&#xA;            : statusToken.ToString().Trim();&#xA;&#xA;        // Определяем целевую папку по статусу&#xA;        var target =&#xA;            status == statusApproved ? folderApproved :&#xA;            status == statusPending  ? folderPending  :&#xA;            status == statusApplied  ? folderApplied  :&#xA;            status == statusConflict ? folderConflict : null;&#xA;&#xA;        if (target == null) continue; // неизвестный статус — пропускаем&#xA;&#xA;        if (status == statusApproved) approvedCount++;&#xA;&#xA;        var idToken = row[&quot;id&quot;];&#xA;&#xA;        expected.Add(new JObject(&#xA;            new JProperty(&quot;rowId&quot;,&#xA;                idToken == null || idToken.Type != JTokenType.Integer&#xA;                    ? 0&#xA;                    : (int)idToken),&#xA;            new JProperty(&quot;messageId&quot;, reference.Substring(5)), // отрезаем &quot;imap|&quot;&#xA;            new JProperty(&quot;reference&quot;, reference),&#xA;            new JProperty(&quot;status&quot;,    status),&#xA;            new JProperty(&quot;target&quot;,    target)));&#xA;    }&#xA;&#xA;    // ============================================================&#xA;    // 3. Подключение к IMAP&#xA;    // ============================================================&#xA;    var host = res[&quot;ImapHostAsset&quot;].ToString().Trim();&#xA;    var port = Int32.Parse(res[&quot;ImapPortAsset&quot;].ToString().Trim());&#xA;    var security = (MailKit.Security.SecureSocketOptions)System.Enum.Parse(&#xA;        typeof(MailKit.Security.SecureSocketOptions),&#xA;        res[&quot;ImapSecurityAsset&quot;].ToString().Trim(),&#xA;        true);&#xA;&#xA;    var imapCredential = creds[&quot;IMAPCredential&quot;] as System.Net.NetworkCredential;&#xA;    var imapUser     = imapCredential == null ? string.Empty : (imapCredential.UserName ?? string.Empty).Trim();&#xA;    var imapPassword = imapCredential == null ? string.Empty : (imapCredential.Password ?? string.Empty);&#xA;&#xA;    client.Connect(host, port, security);&#xA;    client.Authenticate(imapUser, imapPassword);&#xA;&#xA;    var root = client.GetFolder(client.PersonalNamespaces[0]);&#xA;&#xA;    // ============================================================&#xA;    // 4. Создание отсутствующих папок (pending/approved/applied/conflict)&#xA;    // ============================================================&#xA;    foreach (var folderName in new[] { folderPending, folderApproved, folderApplied, folderConflict })&#xA;    {&#xA;        if (string.IsNullOrWhiteSpace(folderName)) continue;&#xA;&#xA;        var exists = true;&#xA;        try { root.GetSubfolder(folderName); }&#xA;        catch (MailKit.FolderNotFoundException) { exists = false; }&#xA;&#xA;        if (!exists)&#xA;        {&#xA;            root.Create(folderName, true);&#xA;            info.Add(cfg[&quot;LogMessage_MailFolderCreated&quot;].ToString() + folderName);&#xA;        }&#xA;    }&#xA;&#xA;    // ============================================================&#xA;    // 5. Построение карты: Message-ID → (папка, UID)&#xA;    //    по всем папкам (inbox + рабочие)&#xA;    // ============================================================&#xA;    var where = new Dictionary&lt;string, JObject&gt;(System.StringComparer.Ordinal);&#xA;&#xA;    foreach (var folderName in new[] { folderInbox, folderPending, folderApproved, folderApplied, folderConflict })&#xA;    {&#xA;        MailKit.IMailFolder folder;&#xA;&#xA;        try&#xA;        {&#xA;            folder = folderName.Equals(folderInbox, System.StringComparison.OrdinalIgnoreCase)&#xA;                ? client.Inbox&#xA;                : root.GetSubfolder(folderName);&#xA;        }&#xA;        catch (MailKit.FolderNotFoundException) { continue; }&#xA;&#xA;        folder.Open(MailKit.FolderAccess.ReadOnly);&#xA;&#xA;        // Забираем только заголовки (Envelope) — быстрее, чем читать письма целиком&#xA;        var summaries = folder.Fetch(0, -1,&#xA;            MailKit.MessageSummaryItems.UniqueId | MailKit.MessageSummaryItems.Envelope);&#xA;&#xA;        foreach (var summary in summaries)&#xA;        {&#xA;            var messageId = summary.Envelope == null || string.IsNullOrWhiteSpace(summary.Envelope.MessageId)&#xA;                ? null&#xA;                : summary.Envelope.MessageId.Trim();&#xA;&#xA;            if (messageId == null || where.ContainsKey(messageId)) continue;&#xA;&#xA;            where[messageId] = new JObject(&#xA;                new JProperty(&quot;folder&quot;, folderName),&#xA;                new JProperty(&quot;uid&quot;,    summary.UniqueId.Id));&#xA;        }&#xA;&#xA;        folder.Close();&#xA;    }&#xA;&#xA;    // ============================================================&#xA;    // 6. Обработка каждой ожидаемой заявки&#xA;    //    — перемещение письма в целевую папку&#xA;    //    — для approved: снятие флага Seen (письмо &quot;переоткрывается&quot;)&#xA;    //    — при отсутствии письма для approved: перевод строки в Conflict&#xA;    // ============================================================&#xA;    foreach (var item in expected)&#xA;    {&#xA;        var messageId = item[&quot;messageId&quot;].ToString();&#xA;        var reference = item[&quot;reference&quot;].ToString();&#xA;        var status    = item[&quot;status&quot;].ToString();&#xA;        var target    = item[&quot;target&quot;].ToString();&#xA;        var rowId     = (int)item[&quot;rowId&quot;];&#xA;&#xA;        JObject location;&#xA;&#xA;        // --- Письмо не найдено ни в одной папке ---&#xA;        if (!where.TryGetValue(messageId, out location))&#xA;        {&#xA;            // Для pending/applied/conflict — просто пропускаем&#xA;            if (status != statusApproved) continue;&#xA;&#xA;            // Для approved — это ошибка: письмо должно существовать&#xA;            warn.Add(cfg[&quot;LogMessage_ApprovedMailMissing&quot;].ToString() + reference);&#xA;&#xA;            if (rowId &gt; 0)&#xA;            {&#xA;                // Переводим строку в Baserow в статус Conflict и пишем ошибку&#xA;                var body = new JObject(&#xA;                    new JProperty(fieldStatus, statusConflict),&#xA;                    new JProperty(fieldError, cfg[&quot;ErrorApprovedMailNotFound&quot;].ToString().Trim())&#xA;                ).ToString(Newtonsoft.Json.Formatting.None);&#xA;&#xA;                var content = new System.Net.Http.StringContent(&#xA;                    body, System.Text.Encoding.UTF8, &quot;application/json&quot;);&#xA;&#xA;                var patch = http.PatchAsync(&#xA;                    baserowBase + &quot;/api/database/rows/table/&quot; + tableId + &quot;/&quot; + rowId + &quot;/?user_field_names=true&quot;,&#xA;                    content).GetAwaiter().GetResult();&#xA;&#xA;                if (!patch.IsSuccessStatusCode)&#xA;                    warn.Add(mailMoveFailed + reference + httpSuffix + (int)patch.StatusCode);&#xA;            }&#xA;            continue;&#xA;        }&#xA;&#xA;        // --- Письмо найдено: работаем с ним ---&#xA;        var currentFolder = location[&quot;folder&quot;].ToString();&#xA;        var currentUid    = new MailKit.UniqueId((uint)(long)location[&quot;uid&quot;]);&#xA;&#xA;        try&#xA;        {&#xA;            // Перемещение, если письмо ещё не в целевой папке&#xA;            if (!string.Equals(currentFolder, target, System.StringComparison.OrdinalIgnoreCase))&#xA;            {&#xA;                var source = currentFolder.Equals(folderInbox, System.StringComparison.OrdinalIgnoreCase)&#xA;                    ? client.Inbox&#xA;                    : root.GetSubfolder(currentFolder);&#xA;&#xA;                var destination = root.GetSubfolder(target);&#xA;&#xA;                source.Open(MailKit.FolderAccess.ReadWrite);&#xA;                var movedUid = source.MoveTo(currentUid, destination);&#xA;                source.Close();&#xA;&#xA;                currentFolder = target;&#xA;&#xA;                if (movedUid.HasValue)&#xA;                {&#xA;                    currentUid = movedUid.Value;&#xA;                }&#xA;                else&#xA;                {&#xA;                    // Сервер не вернул UID письма в целевой папке — ищем по Message-ID&#xA;                    destination.Open(MailKit.FolderAccess.ReadOnly);&#xA;&#xA;                    var foundUids = destination.Search(&#xA;                        MailKit.Search.SearchQuery.HeaderContains(&quot;Message-ID&quot;, messageId));&#xA;&#xA;                    destination.Close();&#xA;&#xA;                    if (foundUids.Count == 0)&#xA;                    {&#xA;                        warn.Add(cfg[&quot;LogMessage_MailReopenFailed&quot;].ToString() + reference);&#xA;                        continue;&#xA;                    }&#xA;&#xA;                    currentUid = foundUids[0];&#xA;                }&#xA;&#xA;                info.Add(cfg[&quot;LogMessage_MailMoved&quot;].ToString() + target + referenceSuffix + reference);&#xA;            }&#xA;&#xA;            // Для approved: снять флаг Seen (&quot;переоткрыть&quot; письмо)&#xA;            if (status == statusApproved)&#xA;            {&#xA;                var approvedFolder = currentFolder.Equals(folderInbox, System.StringComparison.OrdinalIgnoreCase)&#xA;                    ? client.Inbox&#xA;                    : root.GetSubfolder(currentFolder);&#xA;&#xA;                approvedFolder.Open(MailKit.FolderAccess.ReadWrite);&#xA;&#xA;                approvedFolder.Store(&#xA;                    new[] { currentUid },&#xA;                    new MailKit.StoreFlagsRequest(MailKit.StoreAction.Remove, MailKit.MessageFlags.Seen)&#xA;                    { Silent = true });&#xA;&#xA;                approvedFolder.Close();&#xA;&#xA;                info.Add(cfg[&quot;LogMessage_MailReopened&quot;].ToString() + messageId);&#xA;            }&#xA;        }&#xA;        catch (System.Exception ex)&#xA;        {&#xA;            warn.Add(mailMoveFailed + reference + atSource + ex.Message);&#xA;        }&#xA;    }&#xA;&#xA;    info.Add(cfg[&quot;LogMessage_ApprovedRequestsChecked&quot;].ToString() + approvedCount);&#xA;}&#xA;catch (System.Exception ex)&#xA;{&#xA;    // Если ошибка уже про Baserow — пробрасываем как есть,&#xA;    // иначе оборачиваем в &quot;ошибку почты&quot;&#xA;    if (ex.Message.StartsWith(errorBaserow, System.StringComparison.Ordinal)) throw;&#xA;    throw new System.Exception(errorMail + atSource + ex.Message, ex);&#xA;}&#xA;finally&#xA;{&#xA;    if (client.IsConnected) client.Disconnect(true);&#xA;    http.Dispose();&#xA;}" DisplayName="Сверить папки писем с заявками" sap:VirtualizedContainerService.HintSize="450,403" sap2010:WorkflowViewState.IdRef="InvokeCode_SyncMailFolders" Language="CSharp">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="cfg">
+          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue_SyncMailFoldersCfg">in_dtConfig</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="res">
+          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue_SyncMailFoldersRes">in_dtResources</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="creds">
+          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue_SyncMailFoldersCreds">in_dtCredentials</CSharpValue>
+        </InArgument>
+        <OutArgument x:TypeArguments="njl:JArray" x:Key="info">
+          <CSharpReference x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference_SyncMailFoldersInfo">jArrInfo</CSharpReference>
+        </OutArgument>
+        <OutArgument x:TypeArguments="njl:JArray" x:Key="warn">
+          <CSharpReference x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference_SyncMailFoldersWarn">jArrWarn</CSharpReference>
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="Цикл по сообщениям журнала" sap:VirtualizedContainerService.HintSize="450,326" sap2010:WorkflowViewState.IdRef="ForEach`1_SyncMailFoldersInfo">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="njl:JToken">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="njl:JToken" Name="currentLog" />
+          </ActivityAction.Argument>
+          <ui:LogMessage DisplayName="Запись в лог" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="LogMessage_SyncMailFoldersInfo" Level="Info">
+            <ui:LogMessage.Message>
+              <InArgument x:TypeArguments="x:Object">
+                <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue_SyncMailFoldersInfoLog">currentLog.ToString()</CSharpValue>
+              </InArgument>
+            </ui:LogMessage.Message>
+          </ui:LogMessage>
+        </ActivityAction>
+      </ui:ForEach.Body>
+      <ui:ForEach.Values>
+        <InArgument x:TypeArguments="sc:IEnumerable">
+          <CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue_SyncMailFoldersInfoValues">jArrInfo</CSharpValue>
+        </InArgument>
+      </ui:ForEach.Values>
+    </ui:ForEach>
+    <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="Цикл по предупреждениям" sap:VirtualizedContainerService.HintSize="450,317" sap2010:WorkflowViewState.IdRef="ForEach`1_SyncMailFoldersWarn">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="njl:JToken">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="njl:JToken" Name="currentLog" />
+          </ActivityAction.Argument>
+          <ui:LogMessage DisplayName="Запись в лог" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="LogMessage_SyncMailFoldersWarn" Level="Warn">
+            <ui:LogMessage.Message>
+              <InArgument x:TypeArguments="x:Object">
+                <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue_SyncMailFoldersWarnLog">currentLog.ToString()</CSharpValue>
+              </InArgument>
+            </ui:LogMessage.Message>
+          </ui:LogMessage>
+        </ActivityAction>
+      </ui:ForEach.Body>
+      <ui:ForEach.Values>
+        <InArgument x:TypeArguments="sc:IEnumerable">
+          <CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue_SyncMailFoldersWarnValues">jArrWarn</CSharpValue>
+        </InArgument>
+      </ui:ForEach.Values>
+    </ui:ForEach>
+  </Sequence>
+</Activity>

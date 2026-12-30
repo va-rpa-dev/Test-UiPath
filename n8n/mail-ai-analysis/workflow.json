@@ -1,0 +1,1003 @@
+{
+  "id": "rpaMailAiBionic1",
+  "name": "RPA – Mail AI Analysis (Bionic)",
+  "active": true,
+  "nodes": [
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mail-ai-analysis",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "5d0b8f0e-6c1b-4b7e-9a35-2f6f1f0c9a11",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "rpaMailAiHeaderAuth",
+          "name": "RPA Mail AI Header Auth"
+        }
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000002",
+      "name": "1. ValidateInput",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const b = $input.first().json.body;\nconst isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);\nconst has = (k) => Object.prototype.hasOwnProperty.call(b, k);\nfunction check() {\n  if (!isObj(b)) return 'INPUT_FIELD_TYPE';\n  if (!has('currentCustomer') || b.currentCustomer === null) return 'INPUT_CURRENT_CUSTOMER_MISSING';\n  for (const k of ['transactionReference', 'emailSubject', 'emailBody', 'existingUpdateRequest']) {\n    if (!has(k)) return 'INPUT_MISSING_FIELD';\n  }\n  if (typeof b.transactionReference !== 'string' || !b.transactionReference.trim()) return 'INPUT_TRANSACTION_REF';\n  if (!has('modelId')) return 'INPUT_MODEL_ID';\n  if (typeof b.modelId !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,63}$/.test(b.modelId)) return 'INPUT_MODEL_ID';\n  if (typeof b.emailSubject !== 'string' || typeof b.emailBody !== 'string') return 'INPUT_FIELD_TYPE';\n  const c = b.currentCustomer;\n  if (!isObj(c)) return 'INPUT_FIELD_TYPE';\n  if (Array.isArray(c.results) || 'count' in c) return 'INPUT_CUSTOMER_WRAPPER';\n  if (typeof c.customerId !== 'string' || !c.customerId.trim()) return 'INPUT_CUSTOMER_ID';\n  if (b.existingUpdateRequest !== null && !isObj(b.existingUpdateRequest)) return 'INPUT_EXISTING_REQUEST';\n  return '';\n}\nconst errorCode = check();\nif (errorCode) return [{ json: { ok: false, errorCode, userMessage: '', modelId: '' } }];\nconst userMessage = JSON.stringify({\n  emailSubject: b.emailSubject,\n  emailBody: b.emailBody,\n  currentCustomer: b.currentCustomer,\n  existingUpdateRequest: b.existingUpdateRequest,\n});\nreturn [{ json: { ok: true, errorCode: '', userMessage, modelId: b.modelId } }];"
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000003",
+      "name": "1a. Input OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-2",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000004",
+      "name": "1b. Build400",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        620
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{ json: { body: { status: 'INVALID_REQUEST', errorCode: $input.first().json.errorCode } } }];"
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000005",
+      "name": "2. ReadPrompt",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "={{ $env.AI_FILES_DIR }}/AgentPrompt.txt",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000006",
+      "name": "2x. PromptReadFailed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        440
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{ json: { body: { status: 'AI_CONFIG_ERROR', errorCode: 'PROMPT_READ_FAILED' } } }];"
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000007",
+      "name": "2a. KeepPrompt",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "src",
+              "name": "source",
+              "value": "prompt",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "include": "all",
+        "options": {
+          "stripBinary": false
+        }
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000008",
+      "name": "2b. ReadSchema",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        300
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "={{ $env.AI_FILES_DIR }}/AgentResponseSchema.json",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000009",
+      "name": "2y. SchemaReadFailed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        480
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{ json: { body: { status: 'AI_CONFIG_ERROR', errorCode: 'SCHEMA_READ_FAILED' } } }];"
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000010",
+      "name": "3. JoinFiles",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        1320,
+        200
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 2
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000011",
+      "name": "4. CheckFiles",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        200
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Merge may still fire with the prompt only after a schema read failure (500 already sent): stop here.\nif ($input.all().length !== 2) return [];\nconst promptText = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8');\nconst schemaText = (await this.helpers.getBinaryDataBuffer(1, 'data')).toString('utf8');\nconst fail = (errorCode) => [{ json: { ok: false, body: { status: 'AI_CONFIG_ERROR', errorCode } } }];\nif (!promptText.trim()) return fail('PROMPT_EMPTY');\nlet schema;\ntry { schema = JSON.parse(schemaText); } catch (e) { return fail('SCHEMA_INVALID_JSON'); }\nif (schema === null || typeof schema !== 'object' || Array.isArray(schema)) return fail('SCHEMA_INVALID_JSON');\nreturn [{ json: { ok: true, promptText, schema } }];"
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000012",
+      "name": "4b. Files OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1760,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-11",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000013",
+      "name": "4a. InitState",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const { promptText, schema } = $input.first().json;\nconst st = $('1. ValidateInput').first().json;\nreturn [{ json: { attempt: 1, formatFixCode: '', userMessage: st.userMessage, modelId: st.modelId, promptText, schema } }];"
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000014",
+      "name": "5. BuildBionicRequest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const s = $input.first().json;\n// Qwen chat template accepts a system message only at the beginning, so FORMAT_FIX is appended to it.\nlet systemText = s.promptText;\nif (s.attempt === 2) {\n  systemText += '\\n\\nFORMAT_FIX: previous reply violated rule ' + s.formatFixCode + '. Reply again with exactly one JSON object matching the JSON Schema, no Markdown, no text outside JSON.';\n}\nconst messages = [\n  { role: 'system', content: systemText },\n  { role: 'user', content: s.userMessage },\n];\nconst requestBody = JSON.stringify({\n  model: s.modelId,\n  stream: false,\n  reasoning_effort: 'none',\n  messages,\n  response_format: { type: 'json_schema', json_schema: { name: 'AgentResponse', strict: true, schema: s.schema } },\n});\nreturn [{ json: { attempt: s.attempt, requestBody } }];"
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000015",
+      "name": "6. CallBionic",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2420,
+        100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BIONIC_BASE_URL }}/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.requestBody }}",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "retryOnFail": false,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000016",
+      "name": "6a. ClassifyTransportError",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const parts = [];\nconst add = (o, depth) => {\n  if (typeof o === 'string') parts.push(o);\n  else if (o && typeof o === 'object' && depth < 4) {\n    for (const k of ['code', 'errno', 'httpCode', 'name', 'message', 'description', 'cause', 'context', 'messages', 'error']) add(o[k], depth + 1);\n    if (Array.isArray(o)) o.forEach((x) => add(x, depth + 1));\n  }\n};\nadd($input.first().json, 0);\nconst text = parts.join(' ');\nconst refused = /ECONNREFUSED|ENOTFOUND|EAI_AGAIN|ECONNRESET|EHOSTUNREACH|ENETUNREACH/i.test(text);\nconst isTimeout = !refused && /ECONNABORTED|ETIMEDOUT|timeout|timed out|connection was aborted/i.test(text);\nreturn [{ json: { isTimeout, body: isTimeout\n  ? { status: 'AI_TIMEOUT', errorCode: 'BIONIC_TIMEOUT' }\n  : { status: 'AI_UNAVAILABLE', errorCode: 'BIONIC_UNREACHABLE' } } }];"
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000017",
+      "name": "6d. Timeout?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2860,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-16",
+              "leftValue": "={{ $json.isTimeout }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000018",
+      "name": "6b. ClassifyBionicResponse",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r = $input.first().json;\nconst attempt = $('5. BuildBionicRequest').first().json.attempt;\nif (r.statusCode !== 200) {\n  const errorCode = r.statusCode >= 500 ? 'BIONIC_HTTP_5xx' : 'BIONIC_HTTP_4xx';\n  return [{ json: { httpOk: false, body: { status: 'AI_UNAVAILABLE', errorCode } } }];\n}\nlet choice = {};\ntry {\n  const env = typeof r.data === 'string' ? JSON.parse(r.data) : (r.data ?? r.body);\n  choice = (env && env.choices && env.choices[0]) || {};\n} catch (e) { choice = {}; }\nconst content = choice.message && typeof choice.message.content === 'string' ? choice.message.content : '';\nconst finish = choice.finish_reason;\nlet preError = '';\nif (finish === 'length') preError = 'AI_FINISH_LENGTH';\nelse if (!content.trim()) preError = 'AI_CONTENT_EMPTY';\nelse if (finish !== 'stop') preError = 'AI_FINISH_REASON';\nreturn [{ json: { httpOk: true, attempt, preError, content: preError ? '' : content } }];"
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000019",
+      "name": "6c. HTTP 200?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2860,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-18",
+              "leftValue": "={{ $json.httpOk }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000020",
+      "name": "7. ValidateModelOutput",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Strict parser (duplicate keys, nothing outside the root object) + Draft-07 rules. Returns short codes only.\r\nfunction parseStrict(text) {\r\n  let i = 0;\r\n  const err = (code) => { const e = new Error(code); e.short = code; throw e; };\r\n  const syntax = () => err('AI_JSON_SYNTAX');\r\n  const ws = () => { while (i < text.length && ' \\t\\n\\r'.includes(text[i])) i++; };\r\n  const str = () => {\r\n    const start = i++;\r\n    while (i < text.length && text[i] !== '\"') i += text[i] === '\\\\' ? 2 : 1;\r\n    if (i >= text.length) syntax();\r\n    i++;\r\n    try { return JSON.parse(text.slice(start, i)); } catch (e) { return syntax(); }\r\n  };\r\n  const value = (depth) => {\r\n    if (depth > 50) syntax();\r\n    ws();\r\n    const ch = text[i];\r\n    if (ch === '\"') return str();\r\n    if (ch === '{') {\r\n      i++;\r\n      const map = new Map();\r\n      ws();\r\n      if (text[i] === '}') { i++; return map; }\r\n      for (;;) {\r\n        ws();\r\n        if (text[i] !== '\"') syntax();\r\n        const key = str();\r\n        if (map.has(key)) err('AI_JSON_DUPLICATE_KEY');\r\n        ws();\r\n        if (text[i++] !== ':') syntax();\r\n        map.set(key, value(depth + 1));\r\n        ws();\r\n        const d = text[i++];\r\n        if (d === '}') return map;\r\n        if (d !== ',') syntax();\r\n      }\r\n    }\r\n    if (ch === '[') {\r\n      i++;\r\n      const arr = [];\r\n      ws();\r\n      if (text[i] === ']') { i++; return arr; }\r\n      for (;;) {\r\n        arr.push(value(depth + 1));\r\n        ws();\r\n        const d = text[i++];\r\n        if (d === ']') return arr;\r\n        if (d !== ',') syntax();\r\n      }\r\n    }\r\n    const m = /^(?:true|false|null|-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)/.exec(text.slice(i));\r\n    if (!m) syntax();\r\n    i += m[0].length;\r\n    return JSON.parse(m[0]);\r\n  };\r\n  ws();\r\n  if (i < text.length && !'{[\"-0123456789tfn'.includes(text[i])) err('AI_JSON_TRAILING');\r\n  const root = value(0);\r\n  ws();\r\n  if (i < text.length) err('AI_JSON_TRAILING');\r\n  if (!(root instanceof Map)) err('AI_ROOT_NOT_OBJECT');\r\n  return root;\r\n}\r\n\r\nfunction validateModelOutput(text) {\r\n  const bad = (errorCode) => ({ errorCode });\r\n  if (typeof text !== 'string' || !text.trim()) return bad('AI_CONTENT_EMPTY');\r\n  let root;\r\n  try { root = parseStrict(text); } catch (e) { return bad(e.short || 'AI_JSON_SYNTAX'); }\r\n  const exactKeys = (m, keys) => m instanceof Map && m.size === keys.length && keys.every((k) => m.has(k));\r\n  const filled = (v) => typeof v === 'string' && /\\S/.test(v);\r\n  const length = (v) => Array.from(v).length;\r\n\r\n  if (!exactKeys(root, ['decision', 'customerId', 'changes', 'reason'])) return bad('AI_ROOT_FIELDS');\r\n  const decision = root.get('decision');\r\n  const customerId = root.get('customerId');\r\n  const changes = root.get('changes');\r\n  const reason = root.get('reason');\r\n  if (!['UPDATE', 'NO_CHANGE', 'MANUAL_REVIEW', 'REJECT'].includes(decision)) return bad('AI_DECISION_ENUM');\r\n  if (!filled(reason)) return bad('AI_REASON_EMPTY');\r\n  if (typeof customerId !== 'string' || !/^(C-[0-9]{5,10})?$/.test(customerId)) return bad('AI_CUSTOMER_ID_FORMAT');\r\n  if (decision !== 'MANUAL_REVIEW' && customerId === '') return bad('AI_CUSTOMER_ID_FORMAT');\r\n  if (decision === 'UPDATE') {\r\n    if (!Array.isArray(changes) || changes.length === 0) return bad('AI_CHANGES_REQUIRED');\r\n  } else if (!Array.isArray(changes) || changes.length !== 0) return bad('AI_CHANGES_MUST_BE_EMPTY');\r\n  if (changes.length > 4) return bad('AI_CHANGES_TOO_MANY');\r\n\r\n  const seen = new Set();\r\n  const out = [];\r\n  for (const c of changes) {\r\n    if (!exactKeys(c, ['field', 'oldValue', 'newValue', 'evidence'])) return bad('AI_CHANGE_ITEM_SHAPE');\r\n    const field = c.get('field');\r\n    const oldValue = c.get('oldValue');\r\n    const newValue = c.get('newValue');\r\n    const evidence = c.get('evidence');\r\n    if (!['phone', 'contactPerson', 'contactEmail', 'deliveryAddress'].includes(field)) return bad('AI_CHANGE_FIELD_UNKNOWN');\r\n    if (seen.has(field)) return bad('AI_CHANGE_FIELD_DUPLICATED');\r\n    seen.add(field);\r\n    if (oldValue !== null && typeof oldValue !== 'string') return bad('AI_OLDVALUE_TYPE');\r\n    if (!filled(newValue) || !filled(evidence)) return bad('AI_CHANGE_VALUE_EMPTY');\r\n    if (field === 'phone' && !/^\\+[0-9]{8,15}$/.test(newValue)) return bad('AI_NEWVALUE_PHONE_FORMAT');\r\n    if (field === 'contactEmail' && !/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(newValue)) return bad('AI_NEWVALUE_EMAIL_FORMAT');\r\n    if (field === 'contactPerson' && length(newValue) > 100) return bad('AI_NEWVALUE_TOO_LONG');\r\n    if (field === 'deliveryAddress' && length(newValue) > 300) return bad('AI_NEWVALUE_TOO_LONG');\r\n    out.push({ field, oldValue, newValue, evidence });\r\n  }\r\n  return { result: { decision, customerId, changes: out, reason } };\r\n}\n\nconst s = $input.first().json;\nconst v = s.preError ? { errorCode: s.preError } : validateModelOutput(s.content);\nreturn [{ json: { attempt: s.attempt, valid: !v.errorCode, errorCode: v.errorCode || '', result: v.result || null } }];"
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000021",
+      "name": "8. Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3300,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-20",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000022",
+      "name": "8a. Build200",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3520,
+        -120
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const s = $input.first().json;\nreturn [{ json: { body: { status: 'OK', attempts: s.attempt, result: s.result } } }];"
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000023",
+      "name": "8b. attempt===1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3520,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-22",
+              "leftValue": "={{ $json.attempt === 1 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000024",
+      "name": "8c. PrepareRetry",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3740,
+        -300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const state = $('4a. InitState').first().json;\nreturn [{ json: { ...state, attempt: 2, formatFixCode: $input.first().json.errorCode } }];"
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000025",
+      "name": "8d. Build422",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3740,
+        160
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{ json: { body: { status: 'INVALID_AI_OUTPUT', attempts: 2, errorCode: $input.first().json.errorCode } } }];"
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000026",
+      "name": "Respond 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        3960,
+        -120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000027",
+      "name": "Respond 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        880,
+        620
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000028",
+      "name": "Respond 422",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        3960,
+        160
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "responseCode": 422
+        }
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000029",
+      "name": "Respond 500",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1980,
+        480
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000030",
+      "name": "Respond 502",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        3080,
+        300
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "responseCode": 502
+        }
+      }
+    },
+    {
+      "id": "7a1c0000-0000-4000-8000-000000000031",
+      "name": "Respond 504",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        3080,
+        500
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "responseCode": 504
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "1. ValidateInput",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. ValidateInput": {
+      "main": [
+        [
+          {
+            "node": "1a. Input OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1a. Input OK?": {
+      "main": [
+        [
+          {
+            "node": "2. ReadPrompt",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "1b. Build400",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1b. Build400": {
+      "main": [
+        [
+          {
+            "node": "Respond 400",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. ReadPrompt": {
+      "main": [
+        [
+          {
+            "node": "2a. KeepPrompt",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "2x. PromptReadFailed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2x. PromptReadFailed": {
+      "main": [
+        [
+          {
+            "node": "Respond 500",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2a. KeepPrompt": {
+      "main": [
+        [
+          {
+            "node": "3. JoinFiles",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "2b. ReadSchema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2b. ReadSchema": {
+      "main": [
+        [
+          {
+            "node": "3. JoinFiles",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "2y. SchemaReadFailed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2y. SchemaReadFailed": {
+      "main": [
+        [
+          {
+            "node": "Respond 500",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. JoinFiles": {
+      "main": [
+        [
+          {
+            "node": "4. CheckFiles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. CheckFiles": {
+      "main": [
+        [
+          {
+            "node": "4b. Files OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4b. Files OK?": {
+      "main": [
+        [
+          {
+            "node": "4a. InitState",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4a. InitState": {
+      "main": [
+        [
+          {
+            "node": "5. BuildBionicRequest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. BuildBionicRequest": {
+      "main": [
+        [
+          {
+            "node": "6. CallBionic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6. CallBionic": {
+      "main": [
+        [
+          {
+            "node": "6b. ClassifyBionicResponse",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "6a. ClassifyTransportError",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6a. ClassifyTransportError": {
+      "main": [
+        [
+          {
+            "node": "6d. Timeout?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6d. Timeout?": {
+      "main": [
+        [
+          {
+            "node": "Respond 504",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 502",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6b. ClassifyBionicResponse": {
+      "main": [
+        [
+          {
+            "node": "6c. HTTP 200?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6c. HTTP 200?": {
+      "main": [
+        [
+          {
+            "node": "7. ValidateModelOutput",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 502",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7. ValidateModelOutput": {
+      "main": [
+        [
+          {
+            "node": "8. Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8. Valid?": {
+      "main": [
+        [
+          {
+            "node": "8a. Build200",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "8b. attempt===1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8a. Build200": {
+      "main": [
+        [
+          {
+            "node": "Respond 200",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8b. attempt===1": {
+      "main": [
+        [
+          {
+            "node": "8c. PrepareRetry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "8d. Build422",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8c. PrepareRetry": {
+      "main": [
+        [
+          {
+            "node": "5. BuildBionicRequest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8d. Build422": {
+      "main": [
+        [
+          {
+            "node": "Respond 422",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "pinData": {}
+}

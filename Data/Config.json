@@ -1,0 +1,168 @@
+{
+  "Settings": {
+    "businessProcessName": "ClientDataUpdates",
+    "OrchestratorQueueFolder": "",
+    "listProcesses": "chrome"
+  },
+  "Assets": {
+    "Resources": [
+      "BaserowApiAsset",
+      "n8nAsset",
+      "AiIdAsset",
+      "ImapHostAsset",
+      "ImapPortAsset",
+      "ImapSecurityAsset"
+    ],
+    "Credentials": [
+      "IMAPCredential"
+    ]
+  },
+  "Baserow": {
+    "CustomersTableId": "<ID таблицы Customers>",
+    "RequestsTableId": "<ID таблицы UpdateRequests>",
+    "CustomerIdFieldId": "<ID поля customerId>",
+    "TransactionReferenceFieldId": "<ID поля transactionReference>",
+	"BaserowBaseUrl": "https://api.baserow.io"
+  },
+  "Customers": {
+    "FieldPhone": "phone",
+    "FieldContactPerson": "contactPerson",
+    "FieldContactEmail": "contactEmail",
+    "FieldDeliveryAddress": "deliveryAddress",
+    "FieldVersion": "version",
+    "FieldAuthorizedSender": "authorizedSender"
+  },
+  "Requests": {
+    "FieldRequestId": "requestId",
+    "FieldCustomerId": "customerId",
+    "FieldSourceMessageId": "sourceMessageId",
+    "FieldExpectedVersion": "expectedVersion",
+    "FieldChangesJson": "changesJson",
+    "FieldStatus": "status",
+    "FieldErrorMessage": "errorMessage",
+    "FieldTransactionReference": "transactionReference",
+    "StatusPendingApproval": "PendingApproval",
+    "StatusApproved": "Approved",
+    "StatusApplied": "Applied",
+    "StatusConflict": "Conflict"
+  },
+  "Imap": {
+    "FolderInbox": "INBOX",
+    "FolderPendingApproval": "PendingApproval",
+    "FolderApproved": "Approved",
+    "FolderApplied": "Applied",
+    "FolderConflict": "Conflict",
+    "MailLimit": 50
+  },
+  "Browser": {
+    "HttpTimeoutSeconds": 60
+  },
+  "Ai": {
+    "AiWebhookUrl": "http://localhost:5678/webhook/mail-ai-analysis",
+    "AiWebhookTimeoutMs": 90000
+  },
+  "Constants": {
+    "RetryNumberGetTransactionItem": 2,
+    "MaxRetryNumber": 0,
+    "MaxConsecutiveSystemExceptions": 2,
+    "ShouldMarkJobAsFaulted": true
+  },
+  "Logs": {
+    "ExceptionConsecutiveErrors": "Превышено максимальное число последовательных системных исключений",
+    "GetTransactionData": "Взятие элемента транзакции",
+    "Process": "Начало процесса",
+    "LogMessage_GetTransactionData": "Обработка транзакции номер ",
+    "LogMessage_GetTransactionDataError": "Ошибка получения транзакции номер ",
+    "LogMessage_Success": "Успешно выполнена транзакция",
+    "LogMessage_BusinessRuleException": "Бизнес-исключение. ",
+    "LogMessage_ApplicationException": "Системное исключение.",
+    "LogMessage_ScreenResolution": "Разрешение основного экрана: ",
+    "LogMessage_StopRequested": "Запрошена остановка процесса.",
+    "LogMessage_InitSettings": "Инициализация настроек завершена.",
+    "LogMessage_KillProcesses": "Завершение процессов...",
+    "LogMessage_InitFailure": "Системное исключение при инициализации: ",
+    "LogMessage_SetStatusFailed": "SetTransactionStatus.xaml завершился с ошибкой: ",
+    "LogMessage_Screenshot": "Скриншот сохранён: ",
+    "LogMessage_ScreenshotFailed": "Не удалось сделать скриншот: ",
+    "LogMessage_KillFailed": "Не удалось завершить процессы. ",
+    "LogMessage_Counter": "Счётчик последовательных системных исключений: ",
+    "LogMessage_MaxRetries": " Достигнуто максимальное число повторов. ",
+    "LogMessage_Retry": " Повтор: ",
+    "LogMessage_NoMoreData": "Процесс завершён: данных для обработки больше нет",
+    "LogMessage_CustomerNotResolved": "CustomerId не определён, TransactionID: ",
+    "LogMessage_ApprovalPending": "Заявка ожидает подтверждения в Baserow, transactionReference=",
+    "LogMessage_ConfigInvalid": "Некорректная конфигурация: ",
+    "LogMessage_RetrySuffix": "Номер повтора: ",
+    "LogMessage_AiWebhook": "Вебхук ИИ: transactionReference=",
+    "LogMessage_AiNoChange": "Решение ИИ NO_CHANGE: обновлять нечего",
+    "LogMessage_RequestSaved": "Заявка на обновление сохранена, transactionReference=",
+    "LogMessage_AppliedVerified": "Применённая заявка проверена",
+    "LogMessage_CardNotOverwritten": "Карточка изменилась после применения заявки, не перезаписана",
+    "LogMessage_ExceptionLogSaved": "Файл лога исключений: ",
+    "LogMessage_MailMarked": "Письмо отмечено обработанным, MessageID=",
+    "LogMessage_MailMarkFailed": "Не удалось отметить письмо обработанным. ",
+    "LogMessage_MailRead": "Прочитано писем из почтового ящика: ",
+    "LogMessage_MailFolderCreated": "Создана папка почтового ящика: ",
+    "LogMessage_MailMoved": "Письмо перемещено в папку ",
+    "LogMessage_MailMoveFailed": "Не удалось переместить письмо. ",
+    "LogMessage_MailReopened": "Письмо одобренной заявки снова непрочитано, MessageID=",
+    "LogMessage_MailReopenFailed": "Не удалось вернуть письмо одобренной заявки в непрочитанные. ",
+    "LogMessage_ApprovedRequestsChecked": "Проверено одобренных заявок: ",
+    "LogMessage_ApprovedMailMissing": "Письмо одобренной заявки не найдено в почтовом ящике, transactionReference=",
+    "LogMessage_ReferenceSuffix": ", transactionReference=",
+    "LogMessage_JobFaulted": "Задание завершено с системными исключениями, счётчик: ",
+    "LogMessage_AtSource": " Источник: ",
+    "LogMessage_HttpSuffix": ", HTTP=",
+    "LogMessage_AttemptsSuffix": ", attempts=",
+    "LogMessage_RowIdSuffix": ", rowId=",
+    "LogMessage_ErrorCodeSuffix": ": "
+  },
+  "ExceptionMessages": {
+    "GetTransactionDataError": "Ошибка чтения справочников: не получилось взять данные для транзакций",
+    "ErrorFindCustomerId": "Идентификатор клиента не найден",
+    "ErrorReadCustomerId": "Нельзя однозначно определить клиента",
+    "ErrorFindCustomerTask": "По CustomerId не найдена единственная карточка клиента",
+    "ErrorCheckCustomerTask": "Некорректная карточка клиента или несовпадение customerId",
+    "ErrorCheckReferenceCustomer": "Нельзя надёжно проверить существующую заявку из-за некорректного поля Reference",
+    "ErrorCheckUpdateRequests": "Ответ Baserow или существующая заявка некорректны",
+    "ErrorConflictCaseRoute": "Заявка находится в статусе Conflict",
+    "ErrorUnkownStatusCaseRoute": "Неизвестный статус заявки",
+    "ErrorBaserowRequest": "Запрос к Baserow не выполнен",
+    "ErrorSavedRequest": "Сохранённая заявка некорректна",
+    "ErrorVersionConflict": "Версия карточки клиента изменилась, заявка переведена в Conflict",
+    "ErrorApplyVerify": "Изменения в карточке клиента не подтверждены",
+    "ErrorUnknownMode": "Неизвестный режим обработки",
+    "ErrorMailRequest": "Запрос к почтовому ящику по IMAP не выполнен",
+    "ErrorApprovedMailNotFound": "Письмо одобренной заявки не найдено в почтовом ящике"
+  },
+  "ExceptionsAi": {
+    "ErrorCustomerAi": "Для анализа передана некорректная карточка клиента",
+    "ErrorAiUnavailable": "Сервис анализа писем недоступен или отклонил запрос",
+    "ErrorAiInvalidOutput": "Сервис анализа не получил корректный ответ модели",
+    "ErrorAiValidation": "Ответ ИИ не прошёл проверку",
+    "ErrorAiManualReview": "Письмо требует ручной проверки",
+    "ErrorAiReject": "Письмо отклонено при анализе"
+  },
+  "ExceptionPath":
+  {
+	"SystemExPath": "Exceptions\\SystemEx",
+	"BusinessExPath": "Exceptions\\BusinessEx",
+	"ScreenshotPath": "Exceptions\\SystemEx\\Exceptions_Screenshots"
+  },
+  "ExceptionFormatMessage":
+  {
+	  "messageBusiness": "Бизнес-исключение.\nДата и время: {1}\nОписание ошибки: {2}\nНомер транзакции: {3}\nДанные транзакции: {4}\n\n",
+	  "messageSystem":	"Системное исключение.\nДата и время: {1}\nОписание ошибки: {2}\nНомер транзакции: {3}\nДанные транзакции: {4}\n\n"
+  },
+  "CheckKeys": {
+	"keysRequiredPath": [
+	    "SystemExPath",
+	    "BusinessExPath",
+	    "ScreenshotPath"
+	],
+	"keysRequiredURL": [
+		"BaserowBaseUrl",
+		"AiWebhookUrl"
+	]
+  }
+}

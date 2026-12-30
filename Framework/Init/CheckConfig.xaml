@@ -1,0 +1,137 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="CheckConfig" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dtConfig" Type="InArgument(scg:Dictionary(x:String, x:Object))">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_dtResources" Type="InArgument(scg:Dictionary(x:String, x:Object))">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_dtCredentials" Type="InArgument(scg:Dictionary(x:String, x:Object))">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Web.Activities.Http</x:String>
+      <x:String>UiPath.Web.Activities.Http.Models</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="CheckConfig" sap:VirtualizedContainerService.HintSize="1038,754" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strReport" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="// Делегат-парсер: превращает JArray из конфига в регистронезависимый набор непустых ключей&#xA;Func&lt;Newtonsoft.Json.Linq.JArray, System.Collections.Generic.HashSet&lt;string&gt;&gt; getKeysFromJArray = arr =&gt;&#xA;    arr == null&#xA;        ? new System.Collections.Generic.HashSet&lt;string&gt;(System.StringComparer.OrdinalIgnoreCase) // Если массива нет — пустой набор, чтобы не упасть на NullReferenceException&#xA;        : new System.Collections.Generic.HashSet&lt;string&gt;(&#xA;            System.Linq.Enumerable.Where(&#xA;                System.Linq.Enumerable.Select(&#xA;                    System.Linq.Enumerable.Where(arr, t =&gt; t != null &amp;&amp; t.Type != Newtonsoft.Json.Linq.JTokenType.Null), // Отбрасываем null-токены&#xA;                    t =&gt; t.ToString().Trim()), // Приводим к строке и убираем лишние пробелы&#xA;                k =&gt; k.Length &gt; 0), // Оставляем только непустые имена ключей&#xA;            System.StringComparer.OrdinalIgnoreCase); // Сравнение ключей без учёта регистра&#xA;&#xA;// Накопитель всех ошибок валидации для итогового отчёта&#xA;var errors = new System.Collections.Generic.List&lt;string&gt;();&#xA;&#xA;// Защита от отсутствующего словаря конфигурации&#xA;if (io_dictConfig == null)&#xA;{&#xA;    out_strReport = &quot;io_dictConfig равен null&quot;;&#xA;    return;&#xA;}&#xA;&#xA;// Делегат проверки пути: возвращает текст ошибки или null, если путь синтаксически валиден&#xA;Func&lt;string, object, string&gt; checkPath = (key, val) =&gt;&#xA;{&#xA;    var raw = val?.ToString()?.Trim();&#xA;    if (string.IsNullOrEmpty(raw)) return $&quot;{key}: пустой путь&quot;;&#xA;&#xA;    var expanded = System.Environment.ExpandEnvironmentVariables(raw); // Раскрываем переменные вида %LOCALAPPDATA%&#xA;    if (expanded.IndexOfAny(System.IO.Path.GetInvalidPathChars()) &gt;= 0)&#xA;        return $&quot;{key}: недопустимые символы '{raw}'&quot;;&#xA;&#xA;    try { System.IO.Path.GetFullPath(expanded); return null; } // Проверяем корректность формата пути (включая относительные)&#xA;    catch (System.Exception ex) { return $&quot;{key}: некорректный путь '{raw}' ({ex.Message})&quot;; }&#xA;};&#xA;&#xA;// Делегат проверки URL: возвращает текст ошибки или null, если это абсолютный http/https URL с хостом&#xA;Func&lt;string, object, string&gt; checkUrl = (key, val) =&gt;&#xA;{&#xA;    var raw = val?.ToString()?.Trim();&#xA;    if (!System.Uri.TryCreate(raw, System.UriKind.Absolute, out var uri) || string.IsNullOrWhiteSpace(uri.Host))&#xA;        return $&quot;{key}: некорректный URL '{raw}'&quot;;&#xA;&#xA;    return (uri.Scheme == System.Uri.UriSchemeHttp || uri.Scheme == System.Uri.UriSchemeHttps)&#xA;        ? null&#xA;        : $&quot;{key}: недопустимая схема '{uri.Scheme}' в '{raw}'&quot;;&#xA;};&#xA;&#xA;// Общий валидатор: проходит по io_dictConfig, проверяет совпавшие ключи переданным делегатом и ищет отсутствующие&#xA;Func&lt;&#xA;    System.Collections.Generic.HashSet&lt;string&gt;,&#xA;    System.Collections.Generic.Dictionary&lt;string, object&gt;,&#xA;    Func&lt;string, object, string&gt;,&#xA;    System.Collections.Generic.List&lt;string&gt;&gt; validate =&#xA;    (req, config, validator) =&gt;&#xA;    {&#xA;        var seen = new System.Collections.Generic.HashSet&lt;string&gt;(System.StringComparer.OrdinalIgnoreCase); // Какие обязательные ключи реально встретились в словаре&#xA;        var list = new System.Collections.Generic.List&lt;string&gt;();&#xA;&#xA;        foreach (var kvp in config)&#xA;        {&#xA;            if (!req.Contains(kvp.Key)) continue; // Пропускаем ключи, которых нет в списке обязательных&#xA;            seen.Add(kvp.Key);&#xA;&#xA;            var err = validator(kvp.Key, kvp.Value);&#xA;            if (err != null) list.Add(err);&#xA;        }&#xA;&#xA;        // Добавляем сообщения по ключам, которые были в JArray, но не нашлись в io_dictConfig&#xA;        var missing = System.Linq.Enumerable.Select(&#xA;            System.Linq.Enumerable.Except(req, seen, System.StringComparer.OrdinalIgnoreCase),&#xA;            k =&gt; $&quot;{k}: ключ отсутствует&quot;);&#xA;&#xA;        list.AddRange(missing);&#xA;        return list;&#xA;    };&#xA;&#xA;// Пытаемся взять секцию CheckKeys, если она загружена как JObject&#xA;var checkKeysObj = io_dictConfig.TryGetValue(&quot;CheckKeys&quot;, out var ck)&#xA;    ? ck as Newtonsoft.Json.Linq.JObject&#xA;    : null;&#xA;&#xA;// Ищем массивы ключей сначала внутри CheckKeys, а при отсутствии — на верхнем уровне io_dictConfig&#xA;var keysPath = getKeysFromJArray(&#xA;    (checkKeysObj?[&quot;keysRequiredPath&quot;] as Newtonsoft.Json.Linq.JArray)&#xA;    ?? (io_dictConfig.TryGetValue(&quot;keysRequiredPath&quot;, out var kp) ? kp as Newtonsoft.Json.Linq.JArray : null));&#xA;&#xA;var keysUrl = getKeysFromJArray(&#xA;    (checkKeysObj?[&quot;keysRequiredURL&quot;] as Newtonsoft.Json.Linq.JArray)&#xA;    ?? (io_dictConfig.TryGetValue(&quot;keysRequiredURL&quot;, out var ku) ? ku as Newtonsoft.Json.Linq.JArray : null));&#xA;&#xA;// Запускаем проверку путей&#xA;if (keysPath.Count == 0) errors.Add(&quot;keysRequiredPath: пустой или отсутствует&quot;);&#xA;else errors.AddRange(validate(keysPath, io_dictConfig, checkPath));&#xA;&#xA;// Запускаем проверку URL&#xA;if (keysUrl.Count == 0) errors.Add(&quot;keysRequiredURL: пустой или отсутствует&quot;);&#xA;else errors.AddRange(validate(keysUrl, io_dictConfig, checkUrl));&#xA;&#xA;// Формируем итоговый отчёт для Out-аргумента Invoke Code&#xA;out_strReport = string.Join(System.Environment.NewLine, errors);" DisplayName="Проверка конфигурации" sap:VirtualizedContainerService.HintSize="452,403" sap2010:WorkflowViewState.IdRef="InvokeCode_2" Language="CSharp">
+      <ui:InvokeCode.Arguments>
+        <InOutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="io_dictConfig">
+          <CSharpReference x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">in_dtConfig</CSharpReference>
+        </InOutArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_dictResources">
+          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">in_dtResources</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_dictCredentials">
+          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">in_dtCredentials</CSharpValue>
+        </InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_strReport">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">strReport</CSharpReference>
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <If DisplayName="Конфигурация некорректна" sap:VirtualizedContainerService.HintSize="452,328" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">!string.IsNullOrEmpty(strReport)</CSharpValue>
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Тогда" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_1">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw DisplayName="Выбросить исключение" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1">
+            <InArgument x:TypeArguments="s:Exception">
+              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">new System.Exception(in_dtConfig.ContainsKey("LogMessage_ConfigInvalid") ? in_dtConfig["LogMessage_ConfigInvalid"].ToString() + strReport : "Некорректная конфигурация: " + strReport)</CSharpValue>
+            </InArgument>
+          </Throw>
+        </Sequence>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

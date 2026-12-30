@@ -1,0 +1,131 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="CheckCustomerFields" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dtConfig" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_jsonCurrentCustomer" Type="InArgument(njl:JObject)" />
+    <x:Property Name="in_strExpectedCustomerId" Type="InArgument(x:String)" />
+    <x:Property Name="in_strSender" Type="InArgument(x:String)" />
+    <x:Property Name="out_boolFlagCheck" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="CheckCustomerFields" sap:VirtualizedContainerService.HintSize="1322,506" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="out_boolFlagCheck = true;&#xA;if (data == null) return;&#xA;if (string.IsNullOrWhiteSpace(customerId) || string.IsNullOrWhiteSpace(sender)) return;&#xA;&#xA;Func&lt;JToken, bool&gt; isPositiveInt = token =&gt;&#xA;{&#xA;    int value;&#xA;&#xA;    return token != null&#xA;        &amp;&amp; token.Type == Newtonsoft.Json.Linq.JTokenType.Integer&#xA;        &amp;&amp; int.TryParse(token.ToString(), out value)&#xA;        &amp;&amp; value &gt; 0;&#xA;};&#xA;&#xA;Func&lt;JToken, bool&gt; isNonNegativeInt = token =&gt;&#xA;{&#xA;    int value;&#xA;&#xA;    return token != null&#xA;        &amp;&amp; (token.Type == Newtonsoft.Json.Linq.JTokenType.Integer || token.Type == Newtonsoft.Json.Linq.JTokenType.String)&#xA;        &amp;&amp; int.TryParse(token.ToString(), out value)&#xA;        &amp;&amp; value &gt;= 0;&#xA;};&#xA;&#xA;Func&lt;JToken, bool&gt; isRequiredString = token =&gt;&#xA;    token != null&#xA;    &amp;&amp; token.Type == Newtonsoft.Json.Linq.JTokenType.String&#xA;    &amp;&amp; !string.IsNullOrWhiteSpace((string)token);&#xA;&#xA;Func&lt;JToken, bool&gt; isExpectedCustomerId = token =&gt;&#xA;    token != null&#xA;    &amp;&amp; token.Type == Newtonsoft.Json.Linq.JTokenType.String&#xA;    &amp;&amp; string.Equals((string)token, customerId, System.StringComparison.Ordinal);&#xA;&#xA;Func&lt;JToken, bool&gt; isAuthorizedSender = token =&gt;&#xA;    token != null&#xA;    &amp;&amp; token.Type == Newtonsoft.Json.Linq.JTokenType.String&#xA;    &amp;&amp; string.Equals(sender.Trim(), ((string)token).Trim(), System.StringComparison.OrdinalIgnoreCase);&#xA;&#xA;Func&lt;JObject, string[], Func&lt;JToken, bool&gt;, bool&gt; validateFields = (node, keys, rule) =&gt;&#xA;{&#xA;    if (node == null) return false;&#xA;    if (keys == null || keys.Length == 0) return true;&#xA;    if (rule == null) return false;&#xA;&#xA;    foreach (string key in keys)&#xA;    {&#xA;        if (string.IsNullOrWhiteSpace(key) || !rule(node[key])) return false;&#xA;    }&#xA;&#xA;    return true;&#xA;};&#xA;&#xA;if (!validateFields(data, new[] { &quot;id&quot; }, isPositiveInt)) return;&#xA;if (!validateFields(data, new[] { versionField }, isNonNegativeInt)) return;&#xA;if (!validateFields(data, new[] { authorizedSenderField, customerIdField }, isRequiredString)) return;&#xA;if (!validateFields(data, new[] { customerIdField }, isExpectedCustomerId)) return;&#xA;if (!validateFields(data, new[] { authorizedSenderField }, isAuthorizedSender)) return;&#xA;&#xA;out_boolFlagCheck = false;
+" DisplayName="Проверить карточку клиента" sap:VirtualizedContainerService.HintSize="478,396" sap2010:WorkflowViewState.IdRef="InvokeCode_1" Language="CSharp">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="njl:JObject" x:Key="data">
+          <CSharpValue x:TypeArguments="njl:JObject" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">in_jsonCurrentCustomer</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="customerId">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">in_strExpectedCustomerId</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="sender">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">in_strSender</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="versionField">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">in_dtConfig["FieldVersion"].ToString().Trim()</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="customerIdField">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">in_dtConfig["FieldCustomerId"].ToString().Trim()</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="authorizedSenderField">
+          <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">in_dtConfig["FieldAuthorizedSender"].ToString().Trim()</CSharpValue>
+        </InArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolFlagCheck">
+          <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">out_boolFlagCheck</CSharpReference>
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+  </Sequence>
+</Activity>

@@ -7,48 +7,37 @@
 
 Письмо клиента → ИИ предлагает изменения → заявка в Baserow → **одобрение оператором** → карточка обновлена.
 
-UiPath Studio 26.10 · Windows · .NET 10 · REFramework (C#) · IMAP/SMTP (MailKit) · Baserow REST · n8n 3.7.6 в Docker → локальная LLM
+UiPath Studio 26.10 · Windows · REFramework (C#) · IMAP/SMTP (MailKit) · Baserow REST · n8n в Docker → локальная LLM
 
 > [!IMPORTANT]
-> Параметры окружения задаёт пользователь: база и таблицы Baserow, почтовый ящик, адрес n8n, токены, идентификатор модели.
-> В репозитории значения не приводятся: используются плейсхолдеры `<...>` и раздел [Параметры окружения](#параметры-окружения).
+> Базу Baserow, почтовый ящик, адрес n8n, токены и id модели задаёт пользователь: в репозитории только
+> плейсхолдеры `<...>` → [Параметры окружения](#параметры-окружения).
 
 ```mermaid
 flowchart LR
-    M["Письмо клиента"] -->|IMAP| R["Робот"]
-    R -->|"webhook + X-RPA-AI-Token"| N["n8n<br/>(адрес из Config)"]
-    N --> L["Локальная LLM<br/>(id из ассета)"]
-    L --> N
-    N -->|"JSON изменения"| R
-    R -->|"заявка PendingApproval"| B[("Baserow<br/>UpdateRequests")]
-    B -->|"оператор: Approved"| R2["Повторный запуск робота"]
-    R2 --> C[("Baserow<br/>Customers")]
+    M["Письмо (IMAP)"] --> R["Робот"]
+    R -->|"webhook"| N["n8n"] --> L["Локальная LLM"]
+    L --> N --> R
+    R -->|"заявка PendingApproval"| B[("Baserow: UpdateRequests")]
+    B -->|"оператор: Approved"| R2["повторный запуск"] --> C[("Baserow: Customers")]
 ```
-
----
 
 ## Быстрый старт
 
 | # | Шаг |
 |---|---|
-| 1 | **n8n**: `cd n8n && docker compose up -d` → [первый запуск](n8n/README.md#первый-запуск-с-нуля) |
-| 2 | **Модель**: загрузить заранее (`lms load <id модели> -y`) — иначе `HTTP=502` |
-| 3 | **Baserow**: база с таблицами `Customers` и `UpdateRequests`; идентификаторы — в конфиг, токен — в ассет ([подробно](Docs/Baserow.md)) |
-| 4 | **UiPath**: `uip login` под лицензией Studio, ассеты — [список](Docs/HowItWorks.md#настройка) |
-| 5 | **Письмо** — [тестовое](Docs/README-TestMails.md) или из почтового ящика, **запуск** — `Main.xaml` |
-
-`Ai.AiWebhookUrl` — production-адрес `http://<адрес-n8n>:<порт>/webhook/<путь-вебхука>`; `/webhook-test/...` даёт `404`.
-Робот завершает процессы из `Settings.listProcesses` (по умолчанию Chrome) на старте и в конце.
-
----
+| 1 | **n8n**: `cd n8n && docker compose up -d` → [первый запуск](n8n/README.md#первый-запуск) |
+| 2 | **Модель**: загрузить заранее — `lms load <id модели> -y`, иначе `HTTP=502` |
+| 3 | **Baserow**: база с таблицами `Customers` и `UpdateRequests`, id — в конфиг, токен — в ассет ([подробно](Docs/Baserow.md)) |
+| 4 | **UiPath**: `uip login`, ассеты Orchestrator ([список](Docs/HowItWorks.md#настройка)) |
+| 5 | **Письмо** ([тестовое](Docs/README-TestMails.md) или из ящика) и **запуск** `Main.xaml` |
 
 ## Параметры окружения
 
 | Что | Где |
 |---|---|
 | Адрес Baserow API | `Baserow.BaserowBaseUrl` — `https://api.baserow.io` или `https://<ваш-домен>` |
-| Таблицы `Customers`, `UpdateRequests` | `Baserow.CustomersTableId`, `Baserow.RequestsTableId` |
-| Поля `customerId`, `transactionReference` | `Baserow.CustomerIdFieldId`, `Baserow.TransactionReferenceFieldId` |
+| Таблицы и поля-фильтры | `Baserow.CustomersTableId`, `RequestsTableId`, `CustomerIdFieldId`, `TransactionReferenceFieldId` |
 | Токен Baserow | Secret-ассет `BaserowApiAsset` |
 | IMAP: хост, порт, шифрование | ассеты `ImapHostAsset`, `ImapPortAsset`, `ImapSecurityAsset` |
 | Почта: логин, пароль приложения | Credential `IMAPCredential` |
@@ -57,14 +46,12 @@ flowchart LR
 | Id модели | Secret-ассет `AiIdAsset` |
 | Папка Orchestrator с ассетами | `Settings.OrchestratorQueueFolder` (пусто — папка процесса) |
 
-Ключи `Data\Config.json` → секции `Baserow` и `Ai`; имена ассетов — секция `Assets`.
-
----
+Ключи — в `Data\Config.json` (секции `Baserow`, `Ai`, `Assets`); секретов в репозитории нет.
 
 ## Примеры результатов
 
-Скриншоты приведены для примера; адреса, идентификаторы таблиц и данные зависят от окружения.
-Одобрение: `UpdateRequests` → `status = Approved` → запустить робота ещё раз ([подробнее](Docs/Baserow.md#применение-заявки)).
+Скриншоты для примера; адреса, id таблиц и данные зависят от окружения.
+Одобрение: `UpdateRequests` → `status = Approved` → повторный запуск робота.
 
 <table>
 <tr>
@@ -77,37 +64,31 @@ flowchart LR
 </tr>
 </table>
 
----
-
 ## Документация
 
 | Раздел | Что внутри |
 |---|---|
 | [Как работает робот](Docs/HowItWorks.md) | состояния, проверки ИИ, папки IMAP, повторы, настройка |
-| [Тестовые письма](Docs/README-TestMails.md) | скрипты и ручная отправка |
-| [Baserow](Docs/Baserow.md) | структура таблиц, статусы, применение заявки |
+| [ТЗ](Docs/TZ.md) | требования и модель данных |
+| [Baserow](Docs/Baserow.md) | таблицы, статусы, применение заявки |
 | [n8n](Docs/n8n.md) | вебхук и коды ответов |
-| [n8n: эксплуатация](n8n/README.md) | запуск, бэкап, ротация токена, правила |
-| [ТЗ](Docs/TZ.md) · [REFramework](Framework/AGENTS.md) | требования · гид по фреймворку |
-
----
+| [n8n: эксплуатация](n8n/README.md) | запуск, бэкап, ротация токена |
+| [Тестовые письма](Docs/README-TestMails.md) | скрипты и ручная отправка |
 
 ## Диагностика
 
-| Симптом | Решение |
+| Ошибка | Решение |
 |---|---|
 | `HTTP=503` | n8n не запущен → `docker compose up -d` |
 | `HTTP=404` | в `Ai.AiWebhookUrl` тестовый `/webhook-test/...` → production-адрес |
 | `HTTP=403` | `n8nAsset` ≠ credential `RPA Mail AI Header Auth` → [ротация](n8n/README.md#ротация-токена) |
-| `HTTP=502` / `504` | модель не загружена → `lms load <id модели> -y` |
-| `HTTP=400` `INPUT_MODEL_ID`, `502: BIONIC_HTTP_4xx` | неверный `AiIdAsset` — сверить id модели |
-| `HTTP=401/403` от Baserow, `Запрос к Baserow не выполнен` | токен `BaserowApiAsset` и id таблиц/полей в конфиге |
-| `Идентификатор клиента не найден`, `Некорректная карточка…` | нужен один `C-10025`, отправитель = `authorizedSender` |
+| `HTTP=502 / 504` | модель не загружена → `lms load <id модели> -y` |
+| `HTTP=400` `INPUT_MODEL_ID` | неверный `AiIdAsset` — сверить id модели |
+| `HTTP=401/403` от Baserow | токен `BaserowApiAsset` и id таблиц/полей в конфиге |
+| `Идентификатор клиента не найден` | в письме нет одного `C-…` или отправитель ≠ `authorizedSender` |
 | `No Studio licence`, `Asset name: …` | `uip login`, папка из `Settings.OrchestratorQueueFolder` |
 
 Ошибки — в `Exceptions\BusinessEx` и `Exceptions\SystemEx`; повторы — [HowItWorks](Docs/HowItWorks.md#исключения-и-повторы).
-
----
 
 ## Структура репозитория
 
@@ -116,8 +97,5 @@ Main.xaml          State Machine (REFramework)
 Data/Config.json   id таблиц, имена полей, тексты, адрес вебхука
 Data/AiFiles/      промпт и JSON-схема (монтируются в n8n)
 Framework/         Init, GetTransactionData, Process, ExceptionHandling, End
-Docs/  n8n/        документация и утилиты · docker-compose.yml, workflow.json
+Docs/  n8n/        документация, утилиты, docker-compose.yml, workflow.json
 ```
-
-Секретов в репозитории нет: токены, пароли и id модели — в ассетах Orchestrator.
-

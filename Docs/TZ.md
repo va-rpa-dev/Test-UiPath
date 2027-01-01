@@ -12,6 +12,17 @@
 | **ИИ (через n8n)** | Только предлагает изменения — в Baserow ничего не пишет |
 | **Оператор** | Ставит `Approved` в Baserow и тем самым принимает окончательное решение |
 
+```mermaid
+flowchart LR
+    K["Клиент"] -->|"письмо с C-…"| R["Робот"]
+    R -->|"вебхук"| I["ИИ через n8n"]
+    I -->|"только предложение"| R
+    R -->|"заявка PendingApproval"| B[("Baserow")]
+    O["Оператор"] -->|"Approved"| B
+    B -->|"одобренная заявка"| R
+    R -->|"карточка обновлена"| B
+```
+
 ## 2. Состав решения
 
 | Слой | Технологии |
@@ -41,6 +52,33 @@
 | 10 | Применение: контроль `version` и старых значений, `version + 1`, статус `Applied` или `Conflict` |
 
 ## 4. Модель данных
+
+```mermaid
+erDiagram
+    CUSTOMERS ||--o{ UPDATE_REQUESTS : "customerId"
+
+    CUSTOMERS {
+        string customerId
+        string companyName
+        string phone
+        string contactPerson
+        string contactEmail
+        string deliveryAddress
+        int version
+        string authorizedSender
+    }
+
+    UPDATE_REQUESTS {
+        string requestId
+        string transactionReference
+        string customerId
+        string sourceMessageId
+        int expectedVersion
+        string changesJson
+        string status
+        string errorMessage
+    }
+```
 
 | Таблица | Поля |
 |---|---|

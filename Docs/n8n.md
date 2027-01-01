@@ -20,6 +20,8 @@ flowchart LR
 
 ## Вход, выход, параметры
 
+### Что робот отправляет и получает
+
 | Параметр | Значение |
 |---|---|
 | Production-вебхук | `http://<адрес-n8n>:<порт>/webhook/<путь-вебхука>` → `Ai.AiWebhookUrl` |
@@ -27,6 +29,8 @@ flowchart LR
 | Вход (JSON) | `transactionReference`, `modelId`, `emailSubject`, `emailBody`, `currentCustomer`, `existingUpdateRequest` |
 | Ответ | `{"status":"OK","attempts":1,"result":{"decision":"UPDATE","customerId":"<C-ID>","changes":[…],"reason":"…"}}` |
 | Промпт и схема | `Data/AiFiles` — монтируются в контейнер только для чтения, перемещать нельзя |
+
+### Переменные контейнера
 
 | Переменная `docker-compose.yml` | Смысл |
 |---|---|
@@ -36,6 +40,24 @@ flowchart LR
 
 Модель задаётся не в Docker: робот присылает значение ассета `AiIdAsset` в поле `modelId`.
 Смена модели — смена ассета, без перезапуска контейнера.
+
+### Бюджет времени на один вызов ИИ
+
+```mermaid
+gantt
+    dateFormat HH:mm:ss
+    axisFormat %M:%S
+    title Сколько робот готов ждать ответ ИИ
+
+    section n8n
+    CallBionic — попытка 1                :a1, 00:00:00, 30s
+    CallBionic — попытка 2                 :a2, 00:00:30, 30s
+    section Робот
+    Таймаут вебхука 90 с                   :done, w1, 00:00:00, 90s
+```
+
+Две неудачные попытки модели подряд — это `422` и бизнес-исключение «Сервис анализа не получил корректный
+ответ модели: `<код>`» — письмо помечается прочитанным и не повторяется.
 
 ## Коды ответов
 

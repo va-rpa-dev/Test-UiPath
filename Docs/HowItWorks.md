@@ -44,6 +44,30 @@ stateDiagram-v2
 
 Решения `NO_CHANGE`, `REJECT`, `MANUAL_REVIEW` заявку не создают.
 
+## Маршрут обработки письма
+
+Маршрут выбирается по статусу уже существующей заявки (`DetermineRequestRoute`): `New`, `ResumeApproval`,
+`ResumeApply`, `VerifyApplied`, `Conflict`.
+
+```mermaid
+flowchart TD
+    M["Письмо с одним C-…"] --> Q{"Заявка по transactionReference уже есть?"}
+    Q -->|нет| N["New — ИИ, проверки, маршрут решения"]
+    Q -->|PendingApproval| PA["ResumeApproval — ждём оператора"]
+    Q -->|Approved| RA["ResumeApply — применение"]
+    Q -->|Applied| VA["VerifyApplied — сверка карточки"]
+    Q -->|Conflict| CF["Conflict — бизнес-исключение"]
+    N -->|UPDATE| S["SaveUpdateRequest → PendingApproval"]
+    N -->|"NO_CHANGE / REJECT / MANUAL_REVIEW"| X["Заявка не создаётся, письмо прочитано"]
+    RA -->|"version = ожидаемой"| AP["PATCH → version + 1 → Applied"]
+    RA -->|"version = ожидаемой + 1"| APP["только Applied"]
+    RA -->|иное| C2["Conflict"]
+```
+
+- `New` — ИИ вызывается один раз; по письму, где заявка уже есть, ИИ повторно не вызывается (п. 4 ТЗ).
+- `ResumeApproval` — заявка ждёт решения оператора, письмо остаётся в папке `PendingApproval`.
+- `ResumeApply` и `VerifyApplied` — применение и сверка, правила ниже.
+
 ## Применение одобренной заявки
 
 | Состояние карточки | Действие |

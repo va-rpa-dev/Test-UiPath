@@ -25,12 +25,16 @@ flowchart LR
 
 ## Подключение
 
+### Что где указывается
+
 | Что | Где |
 |---|---|
 | Адрес API | `Baserow.BaserowBaseUrl` — `https://api.baserow.io` или `https://<ваш-домен>` |
 | Таблицы | `Baserow.CustomersTableId`, `Baserow.RequestsTableId` |
 | Id полей-фильтров | `Baserow.CustomerIdFieldId`, `Baserow.TransactionReferenceFieldId` |
 | Токен | Secret-ассет `BaserowApiAsset` |
+
+### Где взять значения
 
 | Где взять | Как |
 |---|---|
@@ -63,6 +67,16 @@ $token = '<ваш токен Baserow>'
 Поиск заявки: в журнале взять `transactionReference=imap|<Message-ID>` и вставить в поиск `UpdateRequests`.
 
 ## Статусы заявки
+
+```mermaid
+stateDiagram-v2
+    [*] --> PendingApproval: ИИ вернул UPDATE
+    PendingApproval --> Approved: оператор в Baserow
+    Approved --> Applied: робот применил, version + 1
+    Approved --> Conflict: version изменилась или письмо не найдено
+    Applied --> [*]
+    Conflict --> [*]
+```
 
 | status | Значение | Что делать |
 |---|---|---|

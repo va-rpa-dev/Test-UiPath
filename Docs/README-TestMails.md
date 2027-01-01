@@ -20,6 +20,8 @@ flowchart LR
 
 ![Пример письма](img/mail-update.png)
 
+### Файлы настроек
+
 | Файл настроек | Что внутри |
 |---|---|
 | `settings-mail.json` | `SmtpHost`, `SmtpPort`, `SmtpUser`, `SmtpPassword`, `Recipient`, `FromName` |
